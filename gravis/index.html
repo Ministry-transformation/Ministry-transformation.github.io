@@ -1,0 +1,914 @@
+<!doctype html><html lang="uk"><head><meta name="robots" content="noindex,nofollow,noarchive"><script defer src="/gravis/review.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="/gravis/media/gravis.svg?v=43"><link rel="apple-touch-icon" href="/gravis/media/gravis-touch.png">
+<script>if(/^#(studio$|personal(?:-|$)|v1-|id=|private=)/.test(location.hash)){const preload=document.createElement('link');preload.rel='modulepreload';preload.href='/gravis/detail-viewer.js?v=45';document.head.append(preload)}</script><style>
+*{box-sizing:border-box}html{--fg:#202f2c;--muted:#60706b;--green:#145948;--line:#dedfd9;--pale:#eaf3ed;color:var(--fg);font:16px/1.36 Rubik,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f8f8f5}body,h1,h2,p{margin:0}button,input,a{font:inherit;color:inherit}button{font-size:14px;font-weight:500;cursor:pointer;background:white;border:1px solid var(--line);padding:10px 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .16s,border-color .16s}button:hover{border-color:var(--green)}button.on{border-color:var(--green);background:var(--pale);color:var(--green);box-shadow:inset 0 0 0 .45px var(--green);font-weight:600}button.dark{background:var(--green);color:white;border-color:transparent}button.dark:hover{background:#104335}button:focus-visible,input:focus-visible{outline:3px solid #bf9145}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.actions,.nav,.bar,.control,.mark,.zoom{display:flex;align-items:center}.row,header{justify-content:space-between;gap:10px}header{background:#fff;border-bottom:1px solid var(--line);padding:14px 3.2vw}.mark{font:28px "Yeseva One",serif;letter-spacing:-.7px;gap:10px;color:#153f34}.logo{width:35px;height:37px}.mark span{font:16px Rubik,Arial;letter-spacing:0;border-left:1px solid var(--line);margin-left:10px;padding-left:20px;color:var(--muted)}.actions{gap:9px}
+main{width:95%;max-width:1710px;margin:22px auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(376px,32vw,475px);gap:22px}.studio,aside{min-width:0}.studio{align-self:start;position:sticky;top:15px}.stage,aside{border-radius:19px;border:1px solid var(--line);overflow:hidden;background:white}.stage{position:relative;background:radial-gradient(ellipse at 50% 70%,#faf9f5,#e6e5e0);height:clamp(456px,calc(100dvh - 290px),1020px);display:flex;flex-direction:column}.bar{justify-content:space-between;padding:15px 19px 0;gap:7px}.bar button,.control button,.zoom{border-color:transparent;background:#ffffffd9;border-radius:9px;padding:8px 11px}.bar button.on,.control button.on,.zoom button:hover{background:#184e40;color:white}.bar button:hover,.control button:hover{border-color:#a1aba4}.views{display:flex;gap:5px}.control{padding:0 18px 15px;justify-content:space-between;gap:8px}.zoom{padding:0;gap:1px;overflow:hidden}.zoom button{background:none}.zoom span{font-size:14px;min-width:46px;text-align:center}.hint{font-size:14px;color:#52605b}.scene{position:relative;min-height:0;flex:1}.scene canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}.scene canvas:active{cursor:grabbing}.scene canvas.soft{filter:drop-shadow(3px 8px 7px #34281738)}.scene:before{content:'';position:absolute;inset:58% 17% 1%;background:radial-gradient(ellipse,#3b302b24,transparent 68%)}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.nav button{display:flex;flex-direction:column;gap:4px;padding:6px 2px 9px;border-radius:13px;font-size:14px;line-height:1.22}.nav img{width:100%;height:clamp(62px,10vh,106px);object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,#000 73%,transparent 105%)}.nav button{background:#f0efeb}.nav button.on{background:#e5eee7}.nav b{font-size:16px}
+aside{padding:23px 24px;min-height:calc(100dvh - 116px)}h1{font:normal clamp(27px,2.1vw,36px)/1.22 "Yeseva One",serif;letter-spacing:-.6px}.category{font-size:14px;color:var(--green);font-weight:600;margin-bottom:5px}.bare{background:none;border-color:transparent;padding:7px;color:var(--muted)}.tabs{display:flex;border-bottom:1px solid var(--line);margin:18px 0 19px;gap:18px}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 2px;font-size:16px;color:var(--muted)}.tabs button.on{background:none;box-shadow:none;border-color:var(--green);color:var(--green)}.section{margin:0 0 20px}h2{font-size:16px;font-weight:600;margin-bottom:9px}.group{display:grid;gap:6px;grid-template-columns:repeat(var(--n,2),1fr)}.group button{padding:9px 3px;line-height:1.22;min-height:39px;min-width:0}.group.swatch{gap:9px}.swatch button{display:block;text-align:center;position:relative;overflow:hidden;border:0;background:none!important;box-shadow:none;padding:0;font-size:14px}.swatch i{display:block;height:46px;border-radius:8px;background-size:165px;border:1px solid #0001;margin:2px 2px 6px}.swatch .on i,.swatch button:hover i{outline:2px solid var(--green);border:2px solid white}.swatch .on:after{content:'✓';position:absolute;top:8px;right:9px;background:white;color:#134e3f;border-radius:50%;width:19px;line-height:19px}
+.small,small{font-size:14px;color:var(--muted)}.summary{border-top:1px solid var(--line);padding-top:12px}.summary .row{margin-bottom:6px;font-size:14px}.summary b{font-variant-numeric:tabular-nums}.summary button{width:100%;margin-top:9px;padding:12px}.range label{display:flex;align-items:center;gap:8px}.range input[type=number]{font-size:16px;border:1px solid #ccd1cb;border-radius:8px;width:78px;text-align:center;padding:7px}.range input[type=range]{width:100%;margin:12px 0;accent-color:var(--green)}.setting h2{margin-bottom:0}.setting{margin-top:14px}.foot{margin:13px auto 24px;text-align:center;color:var(--muted);font-size:14px}.check{margin-bottom:14px;display:flex;gap:7px;align-items:center}.check input{width:19px;height:19px;accent-color:var(--green)}
+dialog{background:white;border:0;border-radius:18px;padding:24px;color:inherit;width:min(460px,94%);max-height:92dvh;box-shadow:0 15px 55px #0002}dialog::backdrop{background:#162e2877}dialog h2{font:26px "Yeseva One";margin-bottom:0}dialog p{margin:13px 0}dialog .list{margin:16px 0;white-space:pre-line;font-size:15px}dialog .actions{flex-wrap:wrap}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#16362f;color:white;border-radius:12px;padding:12px 20px;z-index:5;pointer-events:none;max-width:95vw;width:max-content}#toast:empty{display:none}.full{position:fixed!important;z-index:6;inset:0!important;height:100dvh!important;border-radius:0}.full .scene{max-height:none}#archive{width:98vw;height:98dvh;max-height:98dvh;padding:8px}iframe{width:100%;height:calc(100% - 48px);border:none}
+@media(min-width:1001px) and (max-height:810px){aside{padding:17px 20px}.section{margin-bottom:14px}.swatch i{height:36px}.tabs{margin:11px 0 14px}.stage{height:clamp(415px,calc(100dvh - 260px),550px)}main{margin:14px auto}.nav button{gap:2px}.nav img{height:69px}.nav{margin-top:10px}}
+@media(max-width:1140px){main{gap:14px}.hint{display:none}.nav button span{display:none}.nav{gap:6px}.bar button,.control button{padding:9px}aside{padding:19px}.stage{height:max(465px,calc(100dvh - 252px))}}
+@media(max-width:860px){main{display:block;width:100%;margin:0 auto}.studio{position:sticky;top:0;z-index:2;background:#f8f8f5;padding:0 0 8px}.nav{margin:7px 10px 0}.nav img{height:clamp(35px,5.6dvh,62px)}.nav button{padding:3px;gap:1px;border-radius:9px}.nav b{font-size:14px}aside{margin:0 9px;padding:15px 17px;min-height:0}.stage{height:clamp(278px,43dvh,515px);border-radius:0 0 16px 16px}.tabs{margin:6px 0 14px;justify-content:space-between}.mark span{display:none}header{padding:9px 12px}.mark{font-size:24px;gap:6px}.logo{width:28px;height:31px}.actions{gap:5px}header button{padding:9px}.bar,.control{padding:8px 10px}.bar{padding-bottom:0}.control{padding-top:0}.bar button,.control button{padding:7px 9px}.views{gap:4px}header .less{display:none}.section{margin-bottom:15px}.swatch i{height:38px}.swatch button{letter-spacing:-.35px}.group.swatch{gap:3px}.foot{padding:0 18px}.category{margin-bottom:0}h1{font-size:25px}button#spin span{display:none}.tabs button{padding:9px 3px}.nav button.on{background:#e1ebe4}}
+@media(max-width:420px){.swatch button:last-child{font-size:0}.swatch button:last-child:before{content:"Брунатний";font-size:14px;position:absolute;bottom:0;left:0;right:0}.swatch button:last-child i{margin-bottom:23px}.group button{letter-spacing:-.35px}.bar button,.control button{padding:7px}.views button{font-size:14px}aside{padding:14px}.tabs{gap:7px}}
+@media(max-height:580px) and (max-width:860px){.studio{position:relative}.stage{height:75dvh}}
+@media(max-width:370px){.group.swatch{grid-template-columns:1fr 1fr}.group:not(.swatch)[style*="--n:4"]{grid-template-columns:1fr 1fr}.group[aria-label="Рамка портрета"]{grid-template-columns:1fr 1.4fr 1fr}header{padding:9px 5px}header button{padding:7px}.mark{font-size:19px}.logo{width:24px}.bar button{padding:6px 5px}}.nav img{mask-image:linear-gradient(180deg,transparent 0%,black 11%,black 89%,transparent 100%);object-fit:cover;object-position:center 55%;width:auto;max-width:100%;border-radius:8px}.group.swatch button{overflow-wrap:anywhere}
+
+@font-face{font-family:Manrope;src:url(media/Manrope_400Regular.woff);font-display:swap}
+@font-face{font-family:Manrope;src:url(media/Manrope_700Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(media/Lora_400Regular.woff);font-display:swap}
+@font-face{font-family:Lora;src:url(media/Lora_400Regular_Italic.woff);font-style:italic;font-display:swap}
+@font-face{font-family:Lora;src:url(media/Lora_700Bold_Italic.woff);font-weight:700;font-style:italic;font-display:swap}
+html{--fg:#24251f;--green:#4a503d;--line:#dbdbd1;--muted:#626557;--pale:#eeefe6;--gold:#e3c696;--cream:#f8f7f3;background:var(--cream);font-family:Rubik,Arial,sans-serif;line-height:1.55;scroll-behavior:auto}
+a{text-decoration:none}a:hover{color:#8e6e3d}button,.cta{border-radius:7px;line-height:1.4;font-weight:600}button.dark,.strong{background:#353b2b;color:white}button.dark:hover,.strong:hover{background:#50573e;color:white}
+.wrap{width:89%;max-width:1512px;margin:0 auto}
+header{background:#fffefb;display:block;padding:0;border:none;position:relative;z-index:5}
+.head,.head nav,.phone,.heroactions,.cta,.sectiontop,.bottom{display:flex;align-items:center}
+.head,.sectiontop,.bottom{justify-content:space-between}
+.head{height:82px;gap:14px}
+.brand{font:400 2.85rem/.85 "Yeseva One",Georgia,serif;letter-spacing:-.07em;padding-bottom:7px;display:inline-block}
+.head nav{gap:clamp(22px,3vw,54px);font-size:1rem}
+.phone{font-weight:700;gap:10px;font-size:1.05rem}
+.phone svg{color:#92703e}
+#burger{display:none}
+.hero{background:#121410 none no-repeat center center/100% 100%;color:#fff;display:flex;align-items:center;min-height:40vw;padding:4.15vw 0}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#84612e;font:700 .8rem/1.5 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.eyebrow:before{content:'';height:1px;width:42px;background:currentColor}
+.hero .eyebrow{color:var(--gold)}
+h1{font:400 clamp(4.5rem,6.1vw,7.25rem)/1.045 "Yeseva One",Georgia,serif;letter-spacing:-.012em;margin:1.55vw 0 1.65vw}
+h1 em{font-weight:400;color:#eed7ad}
+.sub{font-size:clamp(1rem,1.32vw,1.37rem);line-height:1.62;max-width:25em;color:#eeeae2;text-wrap:pretty}
+.heroactions{margin-top:2.4vw;gap:2.3rem}
+.cta{gap:11px;padding:16px 27px;background:#e8cda2;color:#29241c;justify-content:center;transition:background .16s}
+.cta svg{width:23px;height:23px}
+.cta:hover{background:#f7ddb3;color:#171411}.under{font-weight:600;border-bottom:1px solid #aa9366;padding-bottom:4px}
+.hero .under:hover,footer a:hover{color:var(--gold)}
+#studio,#works,#about{padding:clamp(44px,5vw,95px) 0}
+#studio{padding-top:clamp(40px,4.2vw,72px);scroll-margin-top:-20px}
+.sectiontop{margin-bottom:28px;gap:10px}
+.display,#name,.portfolio strong,.steps h3,#modalTitle{font:400 clamp(2.35rem,3.55vw,4.2rem)/1.15 "Yeseva One",Georgia,serif;letter-spacing:-.012em;margin:0}
+#name,#modalTitle{font-size:clamp(1.52rem,2.1vw,2.4rem)}
+.sectiontop .actions button{min-height:44px}
+main{width:100%;margin:0;grid-template-columns:minmax(0,1fr) clamp(392px,31.6vw,475px)}
+.stage,aside{border-radius:14px}
+.stage{background:radial-gradient(ellipse at 50% 70%,#faf9f5,#e2e0d9);height:clamp(458px,calc(100dvh - 245px),745px)}
+aside{min-height:auto;align-self:start}
+.category{font-weight:700;color:#866435}
+.bar button.on,.control button.on,.zoom button:hover{background:#414634}
+.nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.nav button{border-radius:10px;background:#edece6;font-size:14px}
+.nav button.on{background:#f5f0e5;border-color:#96733b;box-shadow:inset 0 0 0 .4px #96733b;color:#654c24}
+.nav button span{display:none}
+.nav img{border-radius:6px;mix-blend-mode:multiply;height:clamp(62px,7vw,100px)}
+.foot{margin:18px 0 0}
+#works{background:white}
+#works .display,#about .display{margin:14px 0 0}
+.portfolio{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:2vw}
+.portfolio button{background:transparent;border:none;border-radius:0;text-align:left;padding:0;align-items:flex-start;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-width:0}
+.portfolio img{width:100%;height:clamp(255px,26vw,465px);object-fit:cover;object-position:center 55%;border-radius:5px;margin-bottom:12px}
+.portfolio button:hover strong{color:#866435}
+.portfolio strong,.steps h3{font-size:clamp(1.3rem,1.75vw,2rem);letter-spacing:-.012em}
+.portfolio span{color:var(--muted);font-size:1rem;font-weight:400}
+#about{display:grid;grid-template-columns:1fr 1.1fr;gap:9vw}
+#about p:not(.eyebrow){color:#53564d;line-height:1.72;font-size:1.05rem;margin-top:1.4rem}
+.steps article{border-top:1px solid #ccc9bd;padding:23px 0}
+.steps article:last-child{padding-bottom:0}
+#about .steps p:not(.eyebrow){margin-top:9px}
+footer{padding:58px 0 25px;background:#242720;color:#fff}
+.footergrid{display:grid;grid-template-columns:1.4fr 1fr .75fr;gap:30px}
+.footergrid a{display:table;margin-bottom:8px}
+.footergrid p,.caption{color:#d5d4cb}
+.footergrid p{margin-top:12px}
+.caption{margin-bottom:13px;font-size:.94rem}
+.footergrid a:not(.brand){font-size:1.25rem}
+.bottom{border-top:1px solid #ffffff36;margin-top:38px;padding-top:22px;font-size:.92rem}
+#photo{padding:0;background:transparent;width:max-content;max-width:96vw;max-height:94dvh;border-radius:5px;overflow:hidden}
+#photo img{display:block;width:auto;max-width:96vw;max-height:92dvh;min-width:min(420px,95vw);object-fit:contain}
+#photo button{position:absolute;top:10px;right:10px;border-radius:50%;width:40px;height:40px}
+dialog::backdrop{background:#161912ad}#toast{background:#292c20}
+#modal{width:min(505px,95vw);border-radius:13px}
+#modal .list{font-size:15px;line-height:1.55}
+#modal .primaryacts{display:grid;gap:10px;margin:15px 0}
+#modal .primaryacts>*{display:flex;padding:13px 15px;justify-content:center;align-items:center;border-radius:7px;font-size:16px;font-weight:700;gap:8px}
+#modal .primaryacts .sms{border:1px solid #c6c6b7}
+summary{cursor:pointer;font-weight:700;font-size:16px;margin:12px 0}#info p{margin:10px 0}
+#info input[type=text]{min-width:0;width:100%;font-size:16px;border:1px solid #deded4;padding:9px;border-radius:5px;background:#f8f8f4}
+#info .actions{gap:5px}#info .actions button{padding:8px}
+#info .small{line-height:1.55}#info .result{font-weight:700;color:#565c3c}
+#studio .sectiontop .actions .less{display:inline}
+@media(min-width:1770px){.hero .wrap{width:82%;max-width:2000px}}
+@media(max-width:1200px){.wrap{width:93%}.hero{background-size:cover;background-position:65% center;min-height:450px}h1{font-size:clamp(3.9rem,6.4vw,5.6rem)}.sub{max-width:23em}.group.swatch{gap:5px}.head nav{font-size:.92rem}.stage{height:clamp(441px,calc(100dvh - 240px),665px)}}
+@media(max-width:970px){.head nav{gap:15px}.brand{font-size:2.25rem}.phone{font-size:.94rem}.hero{background-position:58% center}.heroactions{gap:23px}main{grid-template-columns:minmax(0,1fr) 368px}.nav img{height:52px}#studio .sectiontop .actions .less{display:none}.display{font-size:2.1rem}.portfolio span{font-size:.93rem}.group.swatch{gap:3px}.group.swatch button{letter-spacing:-.4px}}
+@media(max-width:860px){.wrap{width:92%}.head{height:68px}#burger{display:inline-flex;padding:8px 0 8px 5px;background:transparent;border:none}#burger svg{width:23px;height:23px}.head nav{display:none;position:absolute;left:0;top:100%;width:100%;background:#fffefa;box-shadow:0 12px 20px #0001;padding:8px 4% 19px;font-size:1rem}.head nav.open{display:grid;gap:0}.head nav a{padding:12px 0;border-top:1px solid var(--line)}.phone{margin-left:auto}.hero{background-position:60% center;min-height:420px}.hero h1{font-size:3.5rem}.sub{max-width:45%;line-height:1.5}.eyebrow{font-size:.76rem}.heroactions{gap:20px;margin-top:24px}.cta{padding:13px 18px}.stage{height:clamp(262px,41dvh,475px);border:0}.studio{background:var(--cream)}#studio{width:100%;padding-top:30px}#studio .sectiontop{width:92%;margin:0 auto 18px}aside{margin:0 12px}.nav{margin:8px 12px 0;gap:5px}.nav img{height:clamp(34px,5dvh,54px)}.portfolio{grid-template-columns:repeat(3,1fr)}.portfolio img{height:25vw}.portfolio strong{font-size:1.1rem}.portfolio span{font-size:.875rem}#about{grid-template-columns:1fr;gap:30px}.footergrid{grid-template-columns:1fr 1fr}.foot{margin:15px 0}.sectiontop{margin-bottom:22px}}
+@media(max-width:680px){
+.head{height:64px}.head .brand{font-size:2.14rem}.head .phone{font-size:.92rem;gap:6px}.phone svg{width:17px}
+.hero{position:relative;align-items:flex-end;min-height:0;padding:63vw 0 34px;background:#0e100e}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:77vw;background:linear-gradient(transparent 62%,#0e100e 99%),none 94% top/auto 100% no-repeat}
+.hero .wrap{position:relative;width:90%}
+.hero h1{font-size:clamp(2.9rem,10.6vw,4.3rem);margin:14px 0 15px}.hero h1 br{display:block}.hero h1 em{white-space:nowrap}.sub{max-width:28em;font-size:1rem;line-height:1.55}.heroactions{gap:23px;margin-top:22px}.cta{padding:14px 18px}.under{font-size:.93rem}.eyebrow{letter-spacing:.11em;font-size:.75rem;gap:9px}.eyebrow:before{width:28px}
+.display{font-size:1.9rem}#studio .display{font-size:clamp(1.23rem,5.4vw,1.95rem);white-space:nowrap}#studio .sectiontop{gap:4px}#studio .sectiontop .actions button{padding:8px 10px;min-height:38px}#studio .sectiontop #export{font-size:0;gap:0}.group.swatch button{letter-spacing:-.35px}.portfolio{grid-template-columns:1fr;gap:28px}.portfolio img{height:min(105vw,480px);margin-bottom:6px}.portfolio button:nth-child(2) img{height:62vw}.portfolio span{font-size:1rem}.portfolio strong{font-size:1.35rem}
+#about p:not(.eyebrow){font-size:1rem}footer{padding-top:38px}.footergrid{grid-template-columns:1fr;gap:18px}.footergrid .caption{margin-bottom:6px}#info .actions button{font-size:14px}#modal{padding:18px}#name,#modalTitle{font-size:1.48rem}}
+@media(max-width:370px){.heroactions{gap:16px}.cta{padding:12px 14px}.sectiontop .actions{gap:3px}#studio .sectiontop .actions button{padding:6px 7px}.head{gap:9px}.nav{margin:7px 4px 0;gap:3px}.hero h1{font-size:2.7rem}.eyebrow{font-size:.75rem}}
+@media(max-height:580px) and (max-width:860px){.stage{height:72dvh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:680px){.hero .sub{text-wrap:balance}.hero h1{font-size:clamp(2.85rem,12.4vw,4.2rem)}}
+[hidden]{display:none!important}
+#catalog{padding:clamp(38px,4vw,70px) 0 42px;border-bottom:1px solid var(--line);scroll-margin-top:-15px}
+.catalogHead,.catalogTools,.find,.catalogInfo,.catalogInfo>div,.dline,.dline strong,.studioBack,.studioBack button{display:flex;align-items:center}
+.catalogHead,.catalogInfo,.dline{justify-content:space-between}
+.catalogTools{gap:10px}
+.catalogHead .display{font-size:clamp(2rem,3.2vw,3.9rem)}
+.find{border:1px solid #d6d5cb;background:white;border-radius:8px;gap:10px;padding:0 12px;height:46px;color:var(--muted)}
+.find:focus-within{border-color:var(--green)}
+.find input{width:205px;background:none;border:0;outline:none;padding:0}
+#saved{height:46px;white-space:nowrap;gap:8px}
+#types{margin:24px 0 18px;display:flex;flex-wrap:wrap;gap:9px}
+#types button{background:transparent;border-radius:25px;padding:10px 16px;gap:8px;font-weight:500;line-height:1.28}
+#types small{font-size:.79rem;opacity:.8;color:inherit}
+#types button[aria-pressed=true],#saved[aria-pressed=true]{background:#393f31;color:white;border-color:#393f31}
+#types button:hover{border-color:#5b624f}
+.catalogInfo{color:var(--muted);font-size:.89rem;min-height:34px;margin-bottom:12px}
+.catalogInfo>div{gap:14px}
+#resetSearch{background:none;border:none;color:#825d29;padding:3px 0}
+#modelGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{position:relative;min-width:0;background:#fff;border-radius:12px;border:1px solid #e3e1d9;transition:box-shadow .25s}
+.product:hover{box-shadow:0 5px 16px #2c24130e}
+.product .like{position:absolute;top:11px;right:11px;z-index:1;display:grid;place-items:center;padding:0;width:38px;height:38px;border-radius:50%;background:#fffffff2;border:1px solid transparent}
+.product .like:hover{border-color:#9c794a}
+.product .like[aria-pressed=true] svg,#studioFav[aria-pressed=true] svg{color:#934739;fill:#934739}
+.open3{font-weight:400;display:block;text-align:left;width:100%;height:100%;padding:0;border:0;border-radius:12px;overflow:hidden}
+.visual{position:relative;overflow:hidden;background:#e8e7e2;aspect-ratio:1.08}
+.visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.open3:hover .visual img{transform:scale(1.038)}}
+.visual b{position:absolute;top:13px;left:13px;background:#ffffffec;font-size:.85rem;padding:5px 10px;border-radius:6px;color:#30372b}
+.productText{padding:15px 17px 13px}
+.productTitle{display:block;font:400 clamp(1.16rem,1.52vw,1.8rem)/1.28 "Yeseva One",Georgia,serif;letter-spacing:-.012em}
+.kind{font-size:.88rem;color:#66665c;display:block;margin-top:3px}
+.dline{margin-top:14px;padding-top:11px;border-top:1px solid #edece7;font-size:.9rem}
+.dline strong{color:#605338;gap:5px}
+.dline svg{width:18px;height:18px}
+#more{margin:30px auto 0;display:flex;padding:13px 36px;background:none;border-color:#676c5a;font-size:1rem}
+#more:hover{background:#ecece3}
+#noModels:not(:empty){text-align:center;padding:55px 8px}
+.studioBack{gap:8px;margin-top:10px}
+.studioBack button{padding:8px 13px}
+#toCatalog{flex:1}
+#studioFav{min-width:44px}
+@media(min-width:861px){.stage{height:clamp(379px,calc(100dvh - 322px),720px)}}
+@media(max-width:1190px){#modelGrid{gap:14px}.productText{padding:12px}.dline{font-size:.86rem}.head nav{gap:16px}}
+@media(max-width:1020px){#modelGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.head nav{gap:12px;font-size:.88rem}.catalogHead{flex-wrap:wrap;gap:15px}}
+@media(max-width:860px){.studioBack{margin:6px 12px 0}.studioBack button{padding:6px 10px}.stage{height:clamp(239px,37dvh,415px)}.head nav{font-size:1rem;gap:0}#types button{padding:9px 13px}.dline strong svg{display:none}.catalogInfo{flex-wrap:wrap;gap:5px}#types{gap:6px;margin:17px 0 12px}.catalogTools{width:100%}.find{flex:1}.find input{width:100%;min-width:0}.find{min-width:0}}
+@media(max-width:720px){#modelGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.catalogHead .display{font-size:1.86rem}.catalogInfo{align-items:flex-start;flex-direction:column;line-height:1.45;font-size:.85rem}.catalogInfo>div{justify-content:space-between;width:100%}.productTitle{font-size:1rem;min-height:2.55em}.productText{padding:11px 9px}.kind{font-size:.82rem}.dline{margin-top:9px;padding-top:8px;flex-wrap:wrap;gap:3px;font-size:.83rem}.dline strong{font-size:.83rem}.product .like{width:32px;height:32px;right:6px;top:6px}.visual{aspect-ratio:.96}.visual img{object-fit:contain;background:#e1e0db}.visual b{font-size:.79rem;left:7px;top:8px;padding:3px 6px}.like svg{width:17px}.find{gap:6px;padding:0 8px}.catalogTools{gap:7px}.find input::placeholder{font-size:.89rem}#saved{font-size:.86rem;padding:9px;gap:5px}#types button{padding:8px 11px;font-size:.88rem}#types small{display:none}#catalog{padding:32px 0}#more{margin-top:18px}.catalogHead{gap:18px}.visual{aspect-ratio:1}.open3{display:flex;flex-direction:column;gap:0;justify-content:flex-start;align-items:stretch}.productText{display:flex;flex-direction:column;flex:1}.kind{margin-bottom:7px}.dline{margin-top:auto}}
+@media(max-width:395px){#types button{font-size:.875rem;padding:8px 10px}.find input::placeholder{font-size:.85rem}.dline strong{display:none}.productText{padding:10px 7px}.productTitle{font-size:.97rem}.head .phone{font-size:.9rem}}
+@media(max-height:580px) and (max-width:860px){.stage{height:72dvh}}
+@media(min-width:861px) and (max-width:1510px){#types{gap:6px}#types button{font-size:.875rem;gap:6px;padding:10px 11px}}@media(min-width:861px) and (max-width:1230px){#types{max-width:770px;gap:9px}#types button{padding:10px 16px}}
+#photoTypes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+#photoTypes button{border-radius:24px}
+#photoTypes button[aria-pressed=true]{background:#393f31;color:white}
+#real{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 19px}
+#real button img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#e8e5de}
+#real strong{font-size:1.26rem}
+#real span{font-size:.91rem}
+#photo{background:#fff;overflow:auto;width:min(610px,96vw)}
+#photo img{width:100%;max-height:64dvh;min-width:0;background:#191a17}
+#photoCap{padding:16px}
+#photoCap p{font-size:14px;color:#625f58;margin:6px 0 14px}
+#photoCap button{position:static;border-radius:8px;min-width:40px;width:auto;padding:7px 10px}
+#photoCap #related{font-size:14px}
+@media(max-width:940px){#real{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#real{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}#real strong{font-size:1.05rem}#real span{font-size:.83rem}#photoTypes button{font-size:.85rem;padding:9px 12px}}
+.tabs{gap:4px;justify-content:space-between}
+#costGo{margin:0 0 12px;display:flex;justify-content:space-between;background:#efeee5;color:#3b4333;flex-wrap:wrap;font-size:.89rem}
+#costGo[hidden]{display:none}
+.budget{padding:18px;background:#efeee5;border-radius:10px}
+.budget .eyebrow{font-size:.72rem;letter-spacing:.07em;margin:0}
+.budget h3{margin:8px 0;font:400 clamp(1.38rem,2vw,1.7rem) "Yeseva One",serif}
+.budget p,.calcInfo{font-size:.89rem;line-height:1.55}
+.bill{margin-bottom:16px}
+.bill .row{padding:9px 0;border-bottom:1px solid #e6e5df;font-size:.91rem}
+.bill b{white-space:nowrap}
+.calcInfo{margin:16px 0}
+.calcInfo summary{cursor:pointer;font-weight:bold;margin-bottom:8px}
+@media(max-width:425px){.tabs button{font-size:.89rem;padding:10px 0}}
+#consult{color:#fff;background:#1518117a;border:1px solid #ffffff94;padding:12px 15px;font-size:.95rem}
+.heroactions{flex-wrap:wrap}
+#shareFamily{background:transparent}
+#costGo{justify-content:center}
+#plot{padding:10px 0;border-bottom:1px solid var(--line);margin:7px 0}
+#plot summary,#request summary{cursor:pointer;font-size:.9rem;font-weight:bold}
+#request{display:grid;gap:15px;margin-top:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+#request label,#plot label{display:block;font-weight:600;font-size:.9rem;min-width:0}
+#request input:not([type=checkbox],[hidden]),#request textarea,#plot input{display:block;font:400 16px Rubik,sans-serif;width:100%;margin-top:5px;border:1px solid #cecec5;border-radius:7px;padding:10px 12px;color:#26281d;background:#fff}
+#request .agree,.orderTop{display:flex;align-items:flex-start;gap:12px}
+#request .agree{font-weight:400;font-size:.84rem;line-height:1.55}
+.agree input,#quickMount{flex:none;accent-color:#393f31;width:19px;height:19px;margin:2px 0}
+.orderTop,.received{background:#f4f3ee;padding:13px;border-radius:10px}
+.orderTop img{width:72px;border-radius:5px}
+.orderTop summary{margin-top:6px;color:#785b34}
+.orderTop .list{white-space:pre-line;font-size:.85rem;line-height:1.6}
+#request button,.received button{padding:14px;font-size:1rem}
+#feedback:empty{display:none}
+#feedback{color:#922f1e;font-size:.92rem}
+.backup,.received{text-align:center;font-size:.88rem}
+.backup a,.received a{display:inline-block;text-decoration:underline;font-weight:700}
+.received{margin-top:18px;font-size:1rem}
+.received strong{font:400 2rem "Yeseva One",serif}
+.received button{display:block;width:100%;margin-top:20px}
+#plot .pair{margin:12px 0}
+#modal:has(#request){width:min(535px,95vw)}
+#modal:has(#request) #modalTitle{font-size:clamp(1.38rem,5vw,2rem)}
+#request button:disabled{opacity:.64}
+@media(max-width:540px){#consult{font-size:.84rem;padding:10px}.heroactions{gap:12px}.orderTop img{width:48px}#request{gap:11px}.backup{line-height:2}}
+#variants .version{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:.95rem}
+#variants summary{cursor:pointer;color:#765632}
+#variants .list{white-space:pre-line;font-size:.85rem}
+#variants .actions{margin-top:12px}
+#setStatus{overflow-wrap:anywhere;font-size:.86rem}
+#modal:has(#variants) #modalTitle{font-size:1.75rem}
+#saveVersion,#versions{padding:10px 4px;font-size:.88rem}
+.guideRow,#compareBar,.cmpActions,.qFoot,.rockPair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.guideRow{margin-top:22px;gap:22px;border-bottom:1px solid #dedcd4;padding-bottom:15px}
+.guideRow button,.guideRow a,.textureLink{font-size:.94rem;color:#76562c;background:none;border:0;padding:0;cursor:pointer;font-weight:700}
+.guideRow button:last-child{margin-left:auto;color:#363f2f}
+#compareBar{position:sticky;top:8px;z-index:4;border-radius:10px;padding:8px 12px;color:#fff;background:#363d30;box-shadow:0 6px 20px #12190d24;margin-top:12px}
+#compareBar[hidden]{display:none}
+#compareBar span{margin-right:auto;font-size:.95rem}
+#cmpView{background:#e8cda2;color:#29241c;padding:8px 15px}
+#cmpClear{background:transparent;color:#fff;font-size:1.3rem;padding:3px 8px;border:0}
+.product{display:flex;flex-direction:column}
+.product .open3{height:auto;flex:1;display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:0}
+.product .productText{display:flex;flex:1;flex-direction:column}
+.product .kind{margin-bottom:10px}
+.product .dline{margin-top:auto}
+.cardCompare{border:none;background:none;border-top:1px solid #edece7;border-radius:0 0 11px 11px;color:#515848;padding:11px 4px}
+.cardCompare:hover,[data-cmp][aria-pressed=true]{background:#eaece3;color:#303926}
+#granite{padding:58px 0 72px}
+#granite>p{margin:16px 0 28px;color:#616154;max-width:760px;line-height:1.65}
+#stoneGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#stoneGrid article{display:flex;flex-direction:column}
+#stoneGrid article>button:first-child{position:relative;overflow:hidden;padding:0;border:none;border-radius:10px}
+#stoneGrid img{display:block;width:100%;aspect-ratio:1.36;object-fit:cover}
+#stoneGrid article button span,#sampleZoom span{background:#fffef9;position:absolute;bottom:12px;right:12px;border-radius:22px;padding:7px 12px;font-size:1.05rem}
+#stoneGrid h3,#quiz h3{margin:18px 0 6px;font:400 clamp(1.48rem,2.1vw,2.1rem)/1.15 "Yeseva One",serif;letter-spacing:-.012em}
+#stoneGrid article p,#stoneGrid dl{font-size:.92rem;line-height:1.5}
+#stoneGrid article p{color:#626457;min-height:3em}
+#stoneGrid dt{color:#836435;font-size:.82rem;font-weight:bold}
+#stoneGrid dd{margin:3px 0 12px}
+#stoneGrid article>button:last-child{margin-top:auto;padding:12px}
+#rockDetail{display:grid;gap:13px;margin-top:20px}
+#rockDetail p{margin:0;line-height:1.5}
+#sampleZoom{position:relative;min-height:200px;height:29dvh;background-size:cover}
+#sampleZoom.zoomed{background-size:230%}
+#sampleZoom span{font-size:.88rem}
+.rockPair i{height:36px;width:36px;border-radius:50%;background-size:150px}
+#rockDetail select,#quiz input[type=number]{font:inherit;width:100%;color:inherit;background:white;margin-top:8px;border:1px solid #d7d6cf;border-radius:8px;padding:12px;min-width:0}
+#rockDetail select{display:block}
+#modal:has(#matrix),#modal:has(#picked){width:min(980px,96vw)}
+#modal:has(#quiz){width:min(700px,96vw)}
+#modal:has(#matrix)>.row,#modal:has(#picked)>.row,#modal:has(#quiz)>.row{position:sticky;top:-24px;z-index:5;background:white;padding:10px 0}
+#modal:has(#matrix) #modalTitle,#modal:has(#picked) #modalTitle,#modal:has(#quiz) #modalTitle{font-size:clamp(1.4rem,3vw,2rem)}
+.qProgress{height:4px;background:#eeece7;margin:12px 0 22px}
+.qProgress span{display:block;background:#95723f;height:100%}
+#quiz h3{margin:10px 0 20px}
+.qChoices,.results,.cmpHeads,.cmpRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qChoices button,.results button{display:flex;flex-direction:column;align-items:stretch;background:#f8f7f3;border:1px solid #e8e5de;gap:0;padding:0;overflow:hidden;text-align:center;justify-content:flex-start}
+.qChoices button:hover,.results button:hover,.qChoices button[aria-pressed=true]{border-color:#95723f;box-shadow:0 0 0 1px #95723f}
+.qChoices img{width:100%;aspect-ratio:1.32;object-fit:cover}
+.qChoices:has(button[data-answer=black]){grid-template-columns:repeat(2,1fr)}
+.qChoices button[data-answer=black] img,.qChoices:has(button[data-answer=black]) img{aspect-ratio:2}
+.qChoices span{padding:12px 3px}
+.qFoot,.cmpActions{margin:18px 0}
+.qFoot button:first-child,.cmpActions label{margin-right:auto}
+#quiz label{min-width:0}
+#picked>p{margin:7px 0}
+.results button{width:100%;height:100%;padding-bottom:13px;text-align:left}
+.results img,.cmpHeads img{display:block;width:100%;background:radial-gradient(#fffefa,#e5e2dc);aspect-ratio:1.2;object-fit:contain}
+.results button>*:not(img){margin:5px 11px 0;font-size:.9rem}
+.results button b{font:400 1.15rem "Yeseva One",serif!important;margin-top:12px!important}
+.results button span{font-weight:400}
+.results em{font-style:normal;color:#815f2e}
+#askQ{margin-top:18px}
+#cmpNotice{overflow-wrap:anywhere;color:#785b34;margin:10px 0}
+.cmpHeads,.cmpRow{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.cmpHeads{position:sticky;top:30px;background:#fff;padding:6px 0;z-index:1}
+.cmpHeads article{position:relative;text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.cmpHeads img{max-height:19dvh;border-radius:9px}
+.cmpHeads [data-unpick]{position:absolute;top:4px;right:4px;font-size:1.15rem;border-radius:50%;padding:0;width:30px;height:30px}
+.cmpHeads h4{margin:4px 0 9px;font:400 1.22rem "Yeseva One",serif;flex:1}
+.cmpHeads b{font-size:.86rem;color:#785b34;margin-top:6px}
+.cmpRow{padding:10px 0;gap:6px;border-bottom:1px solid #e5e3db;text-align:center}
+.cmpRow b{grid-column:1/-1;color:#786036;font-size:.82rem}
+.cmpRow span{font-size:.97rem;overflow-wrap:anywhere}
+.unequal{background:#f7f5ee}
+.onlyDiff .equal{display:none}
+#variants .actions{flex-wrap:wrap}
+#matrix input{accent-color:#363d30}
+@media(min-width:861px) and (max-width:1090px){.head nav{font-size:.82rem;gap:10px}.head .phone{font-size:.88rem}}
+@media(max-width:900px){#stoneGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.guideRow{gap:12px;justify-content:space-between}
+.guideRow button,.guideRow a{font-size:.84rem}
+.guideRow button:last-child{margin-left:0}
+#compareBar{gap:6px;flex-wrap:nowrap}
+#compareBar span{font-size:.82rem}
+#granite{padding:36px 0}
+#stoneGrid{gap:24px 12px}
+#stoneGrid h3{font-size:1.25rem}
+#stoneGrid article p,#stoneGrid dl{font-size:.85rem}
+#stoneGrid article>button:last-child{font-size:.8rem;padding:10px 3px}
+#modal:has(#matrix),#modal:has(#picked),#modal:has(#quiz){padding:13px}
+#modal:has(#matrix)>.row,#modal:has(#picked)>.row,#modal:has(#quiz)>.row{top:-13px}
+.qChoices,.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.qChoices img{aspect-ratio:1.32}
+.qFoot,.cmpActions{gap:7px}
+.qFoot button,.cmpActions button{font-size:.82rem;padding:10px 7px}
+.cmpHeads{gap:6px;top:37px}
+.cmpHeads img{aspect-ratio:1}
+.cmpHeads h4{font-family:Rubik,sans-serif;font-size:.82rem;overflow-wrap:anywhere}
+.cmpHeads button.dark{font-size:.78rem;padding:9px 1px}
+.cmpHeads [data-unpick]{width:24px;height:24px;font-size:1rem;right:0;top:0}
+.cmpRow span{font-size:.8rem}
+.results button>*:not(img){font-size:.78rem;margin:5px 7px 0}
+.results button b{font-size:.94rem!important}
+}
+.qChoices img{object-fit:contain;background:#e6e4de;aspect-ratio:1.08}
+.qChoices:has(button[data-answer=black]) img{object-fit:cover}
+.results article{display:flex;flex-direction:column;gap:6px;min-width:0}
+.results button.chooseCmp{height:auto;align-items:center;justify-content:center;padding:9px 1px;color:#434938;background:white}
+.results button.chooseCmp[aria-pressed=true]{background:#e3e7d8}
+#askQ{margin:0}
+#matrix .cmpActions{align-items:center}
+@media(max-width:680px){.qChoices img{aspect-ratio:1.15}.qChoices span{padding:9px 0}.qChoices{gap:7px}.qChoices button{font-size:.86rem}.qFoot{gap:6px}}
+.artTools,.arPair,.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;margin:14px 0}
+.artTools button,#engrave button{font-size:13px;font-weight:700;padding:11px 6px;min-height:44px;border:1px solid #c8caba;border-radius:9px}
+.artTools #editPortrait,#uploadArt{background:#e8ebdf;color:#34432b}
+.artTools #editPortrait.on,#makeArt{background:#374432;color:white}
+#engrave label{display:grid;min-width:0;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+#engrave input:not([hidden]),#engrave select{width:100%;min-width:0;max-width:100%;border:1px solid #cecfc5;border-radius:8px;font:400 16px Rubik,sans-serif;color:#252c21;background:white;padding:10px}
+#engrave input[type=range]{padding:0;accent-color:#4b563f}
+#engrave .arPair label{margin:0}
+#engrave summary{cursor:pointer;font-size:14px;font-weight:bold}
+#engrave .proof button{width:100%}
+#proofImg{background:#eeeee9;border-radius:10px;padding:8px;display:grid;place-items:center;min-height:160px;text-align:center;color:#646854;font-size:13px}
+#proofImg canvas{width:100%;max-width:185px}
+#engrave .small,#privateHint{line-height:1.55;margin:9px 0}
+#pdfPages img{width:100%;display:block;border:1px solid #d5d4cb;margin:12px 0}
+#pdfSave{width:100%;position:sticky;top:0;z-index:3}
+#proofImg canvas{width:auto;height:auto;max-height:215px;max-width:100%}
+#privateUrl{width:100%;border:1px solid #cbcec4;border-radius:8px;padding:12px;font-size:16px;background:#f6f7f3}
+#mine .version{margin:12px 0;padding:16px;background:#f2f3ee;border-radius:12px}
+#artSaveActions[hidden]{display:none}
+#artSaveActions button{background:#e5e9dd}
+#saveResult,#linkResult{color:#415837;font-size:14px}
+#family:not([hidden]){display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px auto;padding:14px 18px;border:1px solid #d5dacb;background:#eef0e8;border-radius:14px}
+#family div{flex:1;min-width:170px}
+#family small,#reviewPanel small{display:block;color:#656c60;margin-top:4px;line-height:1.55}
+#family button,#reviewPanel button{padding:10px 13px;border-radius:9px;font-size:14px;min-height:44px;font-weight:700}
+#family .leaveReview{border:0;font-size:22px;background:transparent}
+#modal:has(#reviewPanel){width:min(590px,96vw)}
+#reviewPanel{overflow-wrap:anywhere}
+.reviewHead,.reviewBtns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reviewHead{justify-content:space-between}
+.reviewBtns:not(:empty){margin-top:10px}
+#reviewPanel button:not(.dark){border:1px solid #ced3c6;background:white}
+#reviewPanel label:not([hidden]){display:grid;gap:6px;margin:12px 0;font-weight:700;font-size:14px}
+#reviewPanel input,#reviewPanel textarea{width:100%;font:400 16px Rubik,sans-serif;padding:10px;border:1px solid #cccdc7;border-radius:8px;background:white}
+#reviewFeed{background:#f3f4ee;padding:12px 16px;border-radius:12px;max-height:32dvh;overflow:auto;margin:14px 0;font-size:14px;line-height:1.5}
+#reviewFeed article+article{border-top:1px solid #d3d9ca;margin-top:14px;padding-top:14px}
+#reviewFeed p{margin:5px 0;white-space:pre-wrap}
+#reviewNotice,#voters{font-size:14px;color:#415134;line-height:1.5}
+#reviewNotice:not(:empty){background:#faf0dc;padding:10px;border-radius:8px}
+#reviewAdmin:not(:empty){border-top:1px solid #ddd;padding-top:10px}
+#reviewPanel .small{margin-top:16px}
+#family #finalActions{flex:1 1 100%;order:4;margin:0}
+#finalActions[hidden]{display:none}
+#finalActions button:not(.dark){border:1px solid #c6ccbd;background:#fff}
+.approvedSummary{padding:14px 16px;border-radius:12px;background:#edf1e8;color:#35442f;overflow-wrap:anywhere}
+#approvalNames{max-height:150px;overflow:auto;font-size:14px;line-height:1.55;margin-top:8px}
+#approvalNames div{margin-bottom:5px}
+#installation,#workSite{min-width:0;overflow-wrap:anywhere}
+#installation{border:1px solid #d5dacb;background:#f3f5ef;padding:14px;border-radius:12px}
+#installation summary{font-size:16px;cursor:pointer;font-weight:700;color:#35442f}
+#installation>*+*{margin-top:12px}
+#installation select{display:block;width:100%;margin-top:6px;border:1px solid #cecec5;border-radius:8px;font:400 16px Rubik,sans-serif;padding:11px;background:white;color:#232920}
+#request [hidden],#viewLand[hidden]{display:none!important}
+#travelResult,#landSummary,#pointFeedback,#checkSize{color:#425237;overflow-wrap:anywhere;font-size:14px}
+#landSummary{border-left:3px solid #829269;padding:5px 10px}
+#landGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#landGallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+#request #landGallery button{font-size:13px;width:100%;padding:8px 0}
+#workSite img{width:100%;margin-top:14px;border-radius:10px}
+#workSite a{display:block;text-decoration:underline}
+#viewLand,#installation button{border:1px solid #bdc5b5;border-radius:8px;background:#fff;padding:11px;color:#35442f}
+#viewLand{margin:12px 0}
+#request #clearLand{background:transparent;font-size:14px;padding:8px}
+.townPicker{min-width:0}
+.townLine,.plotTitle,.plotTools{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#request .townLine input{min-width:0;flex:1;margin:0}
+.townLine{margin:6px 0}
+#request .townLine button,#request .plotTitle button,#request .plotTools button{border:1px solid #c5ccbe;padding:10px;font-size:14px;min-height:44px;background:white}
+#townInfo,#townOptions small,#plotPick .small{color:#51594c;font-size:14px}
+#townOptions{border-radius:8px;border:1px solid #cbd1c4;overflow-y:auto;max-height:min(230px,36dvh);overscroll-behavior:contain}
+#request #townOptions button{display:grid;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #e8ebdf;padding:9px 13px;border-radius:0}
+#request #townOptions button:hover,#request #townOptions button[aria-selected=true]{background:#e8eedf}
+#townOptions small{font-weight:400}
+#plotPick{border-top:1px solid #cdd4c6;padding-top:12px}
+#plotMap{height:clamp(265px,42dvh,385px);width:100%;border:1px solid #c4ccbb;border-radius:11px;isolation:isolate;margin:10px 0;z-index:0;cursor:crosshair;background:#e8e9df}
+#plotMap:focus-visible{outline:2px solid #35442f}
+#plotMap .leaflet-control-attribution{font-size:12px;background:#ffffffea}
+#plotMap .leaflet-control-zoom a{width:37px;height:37px;line-height:37px}
+#plotPick .mapSource{margin-top:8px;font-size:14px;color:#526048}
+#plotPick .mapSource a{text-decoration:underline}
+#plotPick .mapSource summary{font-size:14px;font-weight:400}
+.landPin span{position:absolute;width:30px;height:30px;left:1px;top:6px;border-radius:50% 50% 50% 0;background:#9c3626;border:3px solid white;box-shadow:-1px 2px 6px #0005;transform:rotate(-45deg)}
+.landPin span:after{content:'';position:absolute;inset:7px;border-radius:50%;background:white}
+#request #plotCentre{background:#374432;color:white;flex:1}
+#plotPick .plotTools{flex-wrap:wrap}
+#request #grounds{width:100%;display:block;min-width:0;text-overflow:ellipsis;font-size:16px;padding:11px 8px;border-radius:9px;background:white;color:#243f33;border:1px solid #bec8be}
+#request #baseViews{gap:4px;padding:4px;background:#e4e9e2;border-radius:14px}
+#request #baseViews button{flex:1;background:transparent;border:none;border-radius:11px;color:#234332;font-weight:600}
+#request #baseViews button[aria-pressed=true]{color:white;background:#254739}
+#plotMap .groundIcon{display:grid;place-items:center;background:#215b49;border:2px solid white;box-shadow:0 1px 5px #0006;border-radius:50%;box-sizing:border-box}
+#plotMap .groundIcon span{width:48%;height:55%;border:2px solid white;border-radius:50% 50% 1px 1px;box-sizing:border-box}
+#plotMap .landPin{z-index:1200!important}
+#plotMap .leaflet-control-attribution{font-size:10px;line-height:1.35;max-width:85vw;white-space:normal}
+#plotMap canvas.leaflet-zoom-animated,#plotMap .leaflet-overlay-pane canvas{pointer-events:none}
+#tileInfo:empty{display:none}
+#real img[src*="field"]{height:auto;aspect-ratio:3/4;object-position:center 50%}
+@media(min-width:761px){#real button:nth-child(-n+6) img{height:clamp(335px,36vw,610px);aspect-ratio:auto}}
+@media(max-width:500px){#studio .bar{gap:3px;padding-inline:5px}#studio .views{flex:1;gap:2px;justify-content:space-between}#studio .views button{font-size:clamp(12px,3.55vw,15px);padding:8px 4px;min-height:40px}}
+#detailView{font-size:14px;min-height:38px;border:1px solid #b2b9ae;background:#ffffff94;border-radius:22px;padding:7px 13px}
+#detailView[aria-pressed=true]{background:#244a3b;color:white;border-color:#244a3b}
+@media(max-width:600px){#stage .control{gap:3px;padding-inline:5px}#stage #spin span{display:none}#detailView{font-size:13px;padding:6px 9px}#stage .zoom{gap:0;padding:0}#stage .zoom button{padding:6px}#stage #zoom{min-width:36px;font-size:12px}}
+
+/* gravis · майстерня */
+html{--fg:#1a302b;--green:#20473e;--cream:#fcfbf8;--line:#deded6;--pale:#eaf0ec;--muted:#5e6863;--bronze:#916b39;--gold:#e4c799}
+body{background:var(--cream)}
+header{border-bottom:1px solid #342a1612}
+.head{height:clamp(74px,5.9vw,95px);white-space:nowrap;gap:1.55vw}
+.head .brand,.footergrid .brand{display:inline-flex;align-items:center;font:400 clamp(36px,3vw,49px)/1 "Yeseva One",serif;gap:8px;letter-spacing:-.065em;padding:0 0 6px}
+
+.head nav{gap:clamp(15px,2.1vw,39px);font-size:clamp(14px,1.05vw,17px);margin:auto}
+.head .phone{font-size:clamp(14px,1.13vw,18px);gap:7px}
+.head .phoneMenu{display:none}
+button.dark,.strong,#consult,.hero .cta{color:white;background:var(--green);border:1px solid transparent}
+button.dark:hover,.strong:hover,#consult:hover,.hero .cta:hover{background:#102e27;color:white}
+#consult{padding:12px 21px}
+body .hero{position:relative;align-items:center;padding:3.1vw 0;min-height:max(460px,39.3vw);background:linear-gradient(90deg,#fbf8f0ed,#fbf8f094 33%,transparent 56%);color:var(--fg)}
+body .hero:before{display:none}
+.regionLine,.showPiece,.craft a{display:flex;align-items:center}
+.regionLine{gap:8px;color:#795526;font-size:clamp(12px,.9vw,16px);text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin:0}
+.regionLine svg{width:19px;height:20px}
+.hero #mainTitle{font-size:clamp(60px,6.45vw,124px);line-height:1.025;letter-spacing:-.012em;margin:1.38vw 0 1.55vw}
+#mainTitle em{color:#31594d}
+.hero .sub{max-width:24em;font-size:clamp(16px,1.27vw,22px);color:#38453f;line-height:1.57;margin:0}
+.heroactions{margin-top:2.1vw;gap:13px}
+.heroactions>*{font-size:clamp(14px,1.09vw,19px);padding:0 1.56vw;height:clamp(49px,3.98vw,67px);gap:12px}
+#startQuiz{background:#fffaf240;border:1px solid #486057;color:var(--fg)}
+#startQuiz:hover{background:#fffaf2}
+.showPiece{position:absolute;bottom:7%;right:6%;border-radius:50px;background:#fffef5ea;backdrop-filter:blur(8px);padding:12px 20px;gap:10px;font-size:.92rem;font-weight:bold;box-shadow:0 4px 20px #32221020}
+.showPiece:hover{background:white}
+.craft{background:#1c3c35;color:#fffdf6}
+.craft .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(19px,1.76vw,34px) 0}
+.craft a{justify-content:center;gap:1.1vw;font-size:clamp(14px,1.12vw,20px);line-height:1.38;min-height:39px}
+.craft a+a{border-left:1px solid #e6d9bb40}
+.craft a:hover{color:var(--gold)}
+.craft svg{color:var(--gold);width:clamp(32px,2.65vw,49px);height:auto;flex:none;stroke-width:1.5}
+.craft a:nth-child(2) svg{stroke-width:1;width:clamp(29px,2.4vw,45px)}
+#catalog{padding-top:3.5vw;scroll-margin-top:0}
+.catalogTools button,.catalogTools .find{height:45px;font-size:14px}
+.browseLine{display:flex;gap:14px;align-items:flex-start;margin:25px 0 12px}
+#catalog #types{position:relative;display:flex;flex-flow:row nowrap;flex:1;min-width:0;max-width:none;overflow-x:auto;scrollbar-width:none;gap:8px;margin:0}
+#catalog #types.expanded{flex-wrap:wrap}
+#catalog #types button,#moreTypes{flex:none;white-space:nowrap;font-size:14px;padding:10px 16px;min-height:43px;border-radius:30px}
+#catalog #types button[aria-pressed=true],#saved[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+#moreTypes{background:var(--pale);border-color:transparent;gap:7px}
+#moreTypes[aria-expanded=true] svg{transform:rotate(180deg)}
+#catalog .catalogInfo{font-size:13px}
+.product .dline strong,.under{color:var(--green)}
+.product,.product .open3{border-radius:14px}
+.product:hover{box-shadow:0 8px 26px #152e2312}
+.assistance{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:3vw;background:#f3efe6;border-radius:14px;margin:3vw 0 0}
+.assistance h3{margin:0 0 7px;font:400 1.7rem "Yeseva One",serif;letter-spacing:-.012em}
+.assistance p{margin:0;color:var(--muted)}
+.assistance>div+div{display:flex;gap:10px;flex-wrap:wrap}
+.assistance button,#about button,#moreWorks{min-height:48px;padding:11px 20px}
+#moreWorks{display:flex;margin:25px auto 0}
+#about{counter-reset:step}
+#about .steps article{position:relative;padding-left:61px;counter-increment:step}
+.steps article:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:20px;font:26px "Yeseva One",serif;color:var(--bronze)}
+#about .steps p{font-size:.98rem}
+#about button{margin-top:19px}
+#contacts{background:#16342e;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+#contacts svg{stroke:var(--gold)}
+#phoneDock{position:fixed;bottom:0;left:0;right:0;z-index:4;background:#fffefbf7;box-shadow:0 -4px 20px #17382c12;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#phoneDock>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;padding:10px 0;background:none;border:0}
+#phoneDock svg{width:21px;height:21px}
+@media(max-width:1100px){
+.head nav{display:none;position:absolute;inset:100% 0 auto;margin:0;background:#fffefa;box-shadow:0 12px 20px #0001;padding:8px 5% 19px;font-size:1rem;overflow:auto;max-height:calc(100dvh - 74px)}
+.head nav.open{display:grid;gap:0}
+.head nav a{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.head .phone{margin-left:auto}
+.head{gap:18px}
+#burger{display:inline-flex;padding:10px 0 10px 5px;background:none;border:none}
+#burger svg{width:24px;height:24px}
+.craft a{padding:0 11px;font-size:13px}
+body .hero{min-height:max(390px,41vw);background-position:49% top}
+.hero .sub{max-width:43vw;font-size:15px}
+.heroactions>*{gap:6px;padding:0 12px;font-size:13px}
+.showPiece{right:4%;bottom:5%}
+}
+@media(max-width:860px){
+body .hero{min-height:360px;background-position:50% top}
+.hero #mainTitle{font-size:7vw}
+.heroactions{gap:7px}
+.heroactions>*{padding:0 9px;font-size:12px}
+.craft a{justify-content:start}
+#about{grid-template-columns:1fr;gap:30px}
+#catalog{padding-top:34px}
+.assistance{padding:23px;margin-top:27px}
+}
+@media(max-width:720px){
+.head{height:65px;gap:15px}
+.head .brand{font-size:33px;gap:5px}
+.head .phone{font-size:14px}
+#consult{display:none}
+body .hero{display:block;background:#f6f1e7;padding:29px 0 0}
+
+.hero .wrap{width:91%}
+.regionLine{font-size:11px;gap:5px;letter-spacing:.12em}
+.regionLine svg{height:16px;width:16px}
+.hero #mainTitle{font-size:clamp(46px,13vw,72px);margin:13px 0 14px}
+.hero .sub{max-width:30em;font-size:clamp(14px,3.65vw,17px);text-wrap:pretty;line-height:1.5}
+.heroactions{margin-top:19px;gap:8px;display:grid;grid-template-columns:1.08fr 1fr;max-width:460px}
+.heroactions>*{padding:0 4px;font-size:clamp(11px,3.15vw,15px);height:47px;gap:5px;white-space:nowrap}
+.heroactions svg{width:16px;height:16px}
+.showPiece{bottom:15px;right:4%;font-size:12px;padding:10px 15px;gap:7px}
+.craft .wrap{grid-template-columns:1fr 1fr;padding:9px 0;row-gap:0}
+.craft a{font-size:clamp(12px,3vw,15px);padding:10px 0;gap:10px}
+.craft a:nth-child(odd){border:none;padding-right:10px}
+.craft a:nth-child(even){padding-left:14px}
+.craft a svg,.craft a:nth-child(2) svg{width:27px}
+.catalogTools{display:grid;grid-template-columns:1fr 1fr}
+.catalogTools .find{grid-column:span 2;font-size:16px}
+.catalogTools button{justify-content:center}
+.browseLine{gap:6px;margin:14px 0 9px}
+#catalog #types{gap:6px}
+#catalog #types button,#moreTypes{padding:8px 12px;font-size:13px}
+#catalog .catalogInfo{font-size:12px}
+#catalog .catalogInfo>div{justify-content:flex-start}
+.assistance>div+div,.assistance button{width:100%}
+#about .steps article{padding-left:43px}
+.steps article:before{font-size:22px}
+}
+@media(max-width:360px){.heroactions svg{display:none}.head .phone svg{display:none}.head{gap:9px}.head .brand{font-size:29px}.craft a{gap:6px}.craft a:nth-child(even){padding-left:8px}}
+@media(max-width:375px){.heroactions svg{display:none}.heroactions>*{font-size:clamp(11px,3.4vw,13px)}}@media(max-width:335px){.heroactions{grid-template-columns:1fr}.heroactions>*{font-size:14px;height:44px}}
+
+/* Персональна майстерня */
+#studio{scroll-margin:0;padding-top:clamp(22px,3vw,60px)}
+#studio main{gap:clamp(18px,2vw,34px);grid-template-columns:minmax(0,1fr) clamp(405px,35vw,540px)}
+#studio aside{overflow:visible;background:#fff;padding:24px;border:1px solid #e2dfd5;border-radius:20px;box-shadow:0 12px 40px #20352c08;scroll-margin-top:14px}
+#studio .studio{top:14px;z-index:3}
+#stage{border:1px solid #dedbd1;background:radial-gradient(ellipse at 48% 65%,#fdfcf8 10%,#eeebe4 64%,#e4e0d6);border-radius:20px;height:clamp(450px,calc(100dvh - 180px),835px)}
+#stage .views{background:#fffc;border:1px solid #fff9;border-radius:40px;padding:4px;gap:0}
+#stage .views button{border-radius:30px;background:transparent;font-size:14px;min-height:36px;padding:7px 13px}
+#stage .views button.on,#stage .control button.on{background:var(--green);color:white}
+#stage #expand,#stage .control>button,#stage .zoom{border-radius:28px;border:none;background:#fffdf9ed}
+#stage #detailView[aria-pressed=true],#stage #spin.on{color:white;background:var(--green)}
+#stage .control>button{min-height:41px;font-size:14px}
+#stage.full{border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#studio .studio:has(.full){z-index:9}
+.turnHelp{font-size:13px;text-align:center;margin:14px 0;color:var(--muted)}
+#category,#stepIndex{font-size:11px;line-height:1.55;font-weight:700;color:#886331;letter-spacing:.13em;text-transform:uppercase}
+#studio #name{margin-top:5px;font-size:clamp(23px,2vw,32px)}
+#studio #reset{font-size:13px;color:var(--muted);padding:10px 0 10px 8px}
+.otherModels>summary,.keep summary{font-size:14px;color:var(--green);padding:8px 0;margin:0}
+.otherModels .studioBack{margin:10px 0}
+#studio .steps3{display:grid;grid-template-columns:repeat(5,1fr);margin:9px 0 19px;padding:16px 0;border-block:1px solid var(--line);position:relative}
+.steps3:before{content:'';position:absolute;top:31px;height:1px;background:#d6d8cf;left:10%;right:10%}
+#studio .steps3 button{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0;border:0;background:none;color:#606963;font-size:12px;font-weight:400;position:relative}
+.steps3 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #d6d8cf;background:white;font:700 13px Rubik;box-shadow:0 0 0 4px white}
+#studio .steps3 .on{color:var(--green);font-weight:700}
+.steps3 .on i{background:var(--green);border-color:var(--green);color:white}
+.steps3 .past i,.steps3 button:hover i{background:#ece8dd;color:#64471c;border-color:#e4d8c6}
+.stepIntro h3,#recap h3{margin:4px 0 19px;font:400 clamp(23px,1.9vw,30px)/1.22 "Yeseva One",serif;letter-spacing:-.012em;outline:none}
+#studio #panel .section>h2,#studio .setting{font:700 15px Rubik;letter-spacing:0;margin:0 0 10px}
+#panel .group:not(.swatch) button{min-height:44px;font-size:14px;border-radius:9px}
+#panel .group:not(.swatch) button.on{background:var(--pale);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+#studio .group.swatch{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#studio .group.swatch button{font-size:13px;letter-spacing:-.02em;color:var(--fg)}
+#studio .swatch button:last-child:before{content:none}
+#studio .swatch button i{height:51px;margin:3px 3px 7px;border-radius:9px}
+#studio .swatch button.on i{outline-color:var(--green)}
+#studio .swatch .on:after{background:var(--green);color:white;line-height:20px;width:20px}
+#studio .swatch .on{font-weight:bold}
+#studio .summary{border:0;padding:0}
+#recap,#dims:not([hidden]){padding:16px;border:1px solid #e4dfd4;border-radius:12px;background:#faf8f3;margin:15px 0}
+#recap h3{font-size:22px}
+#recap .row,#dims .row{align-items:baseline;gap:8px}
+#recap b,#dims b{text-align:right}
+#studio .walk{position:sticky;bottom:0;display:flex;gap:9px;background:#fff;padding:13px 0 calc(13px + env(safe-area-inset-bottom));margin-top:15px;border-top:1px solid var(--line);z-index:1;box-shadow:0 -10px 12px -10px #162b2814}
+.walk button{min-height:49px;justify-content:center}
+.walk .dark{flex:1}
+#prevStep{width:50px;font-size:20px;padding:0}
+.keep{padding-top:6px;border-top:1px solid #eeeae2}
+.keep button{width:100%;margin-top:8px;font-size:14px;padding:10px 6px;min-height:44px}
+#studio input:not([type=checkbox]),#studio textarea,#studio select{scroll-margin-block:90px;font-size:16px}
+#studio .budget{background:#193d34;color:white;border-radius:14px;padding:19px}
+#studio .budget p,#studio .budget h3{color:#fffdf7}
+#studio .budget .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.07em}
+#studio .budget .eyebrow:before{display:none}
+#studio .check input{flex:none}
+@media(max-width:1100px){
+#studio main{grid-template-columns:minmax(0,1fr) 384px}
+#studio aside{padding:17px}
+#stage .views button{padding:7px 8px;font-size:13px}
+#stage #spin span{display:none}
+#stage .bar,#stage .control{padding-inline:9px}
+}
+@media(max-width:860px){
+#studio{padding-top:16px}
+#studio .sectiontop{margin-bottom:13px}
+#studio main{display:block;--stageH:clamp(224px,36svh,400px)}
+#studio .studio{position:sticky;top:0;padding:0 0 6px}
+#stage{height:var(--stageH);border-radius:0 0 15px 15px;border:0}
+.turnHelp{display:none}
+#studio aside{margin:4px auto;padding:16px 4%;width:96%;border-radius:16px}
+#studio .steps3{margin:4px 0 12px;padding:11px 0}
+.steps3:before{top:26px}
+#studio .steps3 button{font-size:clamp(11px,3vw,13px);gap:4px}
+#studio .walk{margin-top:10px;padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom));margin-inline:-4%;padding-inline:4%}
+#studio input:not([type=checkbox]),#studio textarea,#studio select,#panel button{scroll-margin-top:calc(var(--stageH) + 15px);scroll-margin-bottom:85px}
+#studio .group.swatch button{font-size:clamp(11px,3vw,14px)}
+#studio .group.swatch{gap:3px}
+#studio .swatch button i{height:44px}
+#stage .bar{padding:6px}
+#stage .control{padding:0 7px 6px}
+#stage .views{padding:2px;justify-content:space-between}
+#stage .views button{min-height:34px;padding:5px clamp(4px,1.6vw,12px);font-size:clamp(11px,3.15vw,14px)}
+#stage .control>button{min-height:37px;font-size:13px}
+#studio .foot{margin-inline:4%}
+#studio .nav{margin:6px 0}
+#studio .studioBack button{min-height:40px}
+#studio .stepIntro h3{margin-bottom:13px}
+}
+@media(max-width:410px){
+#studio .group.swatch{grid-template-columns:1fr 1fr;gap:6px}
+#studio .group.swatch button{display:flex;gap:6px;align-items:center;font-size:12px;border:1px solid var(--line);padding:3px}
+#studio .swatch button i{width:33px;height:34px;flex:none;margin:1px;border-radius:5px;outline:none;border:none}
+#studio .swatch button.on{border-color:var(--green);box-shadow:inset 0 0 0 .5px var(--green);background:#eff4f1!important}
+#studio .swatch .on:after{top:14px;left:13px;font-size:11px;width:16px;line-height:16px}
+#panel .group:not(.swatch) button{font-size:13px}
+#panel .group[style*="--n:4"]{grid-template-columns:1fr 1fr}
+#studio .summary .row{font-size:13px}
+#studio #name{font-size:21px}
+}
+@media(max-width:360px){
+#studio aside{padding:12px 3%}
+#studio .steps3 button{font-size:10px}
+#stage .control #detailView{font-size:11px;padding:4px}
+#studio .walk{margin-inline:-3%;padding-inline:3%}
+#studio .walk button.dark{font-size:14px}
+}
+@media(max-height:520px) and (max-width:860px){#studio .studio{position:relative}#stage{height:75svh}}
+#studio .steps3 button{box-shadow:none}
+#studio .steps3 button:focus-visible{outline:2px solid var(--bronze);outline-offset:1px}
+#studio .walk button:focus-visible{outline:2px solid var(--bronze)}
+#panel .budget{margin-bottom:16px}
+#panel>p.small:first-child{margin-bottom:15px}
+#panel .range input[type=range]{min-height:32px}
+@media(max-width:860px){
+#studio .steps3{scroll-margin-top:calc(var(--stageH) + 7px)}
+#studio .walk button{min-height:46px}
+#studio .swatch button{justify-content:flex-start}
+#studio .studioBack{flex-wrap:wrap}
+}
+@media(max-width:410px){
+#studio .group.swatch button{justify-content:flex-start}
+#studio .swatch .on:after{left:12px;top:13px}
+}
+@media(max-width:860px) and (max-height:520px){#studio .steps3{scroll-margin-top:5px}}
+@media(max-width:860px) and (max-height:690px){#studio main{--stageH:clamp(195px,32svh,220px)}}
+.heroArt{position:absolute;inset:0;display:block;pointer-events:none}
+.heroArt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% top}
+.heroArt:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbf8f0ed,#fbf8f094 33%,transparent 56%)}
+.hero .wrap,.hero .showPiece{z-index:1}
+.hero .wrap{position:relative}
+.visual img{object-fit:contain;background:#e8e6e0}
+#real .archivePhoto{object-fit:scale-down;background:#f1eee8}
+@media(max-width:720px){
+.heroArt{position:relative;height:65.52vw;margin-top:6.48vw}
+.heroArt:after{background:linear-gradient(#f6f1e7,transparent 8%)}
+}
+#modelGrid .visual{aspect-ratio:1}
+.cardRow{display:grid;grid-template-columns:30% 1fr;border-top:1px solid var(--line)}
+.cardRow button{min-width:0;font-size:14px;background:none;border:0;padding:12px 2px;gap:4px;border-radius:0 0 12px 0}
+.cardRow button:first-child{border-right:1px solid var(--line);border-radius:0 0 0 12px}
+.cardRow button:hover{background:var(--pale)}
+.cardRow svg{width:17px}
+@media(max-width:720px){.cardRow button{font-size:12px;min-height:44px}.cardRow svg{display:none}.product .dline strong{display:none}}
+#works #moreWorks{width:fit-content;background:var(--green);color:white;margin-top:30px}
+#real a{display:flex;flex-direction:column;align-items:start;gap:6px}
+#real a img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:12px;margin:0 0 7px}
+#real a span{color:var(--muted)}
+@media(min-width:701px) and (max-width:940px){#works #real{grid-template-columns:repeat(2,1fr)}}
+#liveQuote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#eff4ef;border-radius:12px;padding:12px 14px;margin:0 0 16px;gap:4px 12px;color:#153f35;font-size:13px;width:100%;border:1px solid #dfe8df}
+#liveQuote strong{font:600 19px Rubik;white-space:nowrap}
+#liveQuote small{width:100%;text-align:left;color:#48635b;font-size:12px}
+#studio .kitList{display:grid;gap:7px;margin:8px 0 16px}
+#studio .kitList button{text-align:left;justify-content:space-between;align-items:start;gap:7px;padding:12px;line-height:1.45}
+.kitList span{min-width:0;font-weight:650}
+.kitList small{display:block;color:#546561;font-size:12px;font-weight:400;margin-top:3px}
+.kitList b{white-space:nowrap;font-size:13px}
+#studio .kitList [aria-pressed=true]{background:#eff4ef;border-color:var(--green);color:var(--green)}
+#studio .sumGroup{background:#f2f1eb;border-radius:8px;padding:10px;margin-top:15px}
+#studio .bill .row{gap:10px;display:flex;justify-content:space-between}
+#studio .bill span{min-width:0;overflow-wrap:anywhere}
+
+#beforeOrder{background:#f2efe7;padding:clamp(42px,5vw,84px) 0}
+#beforeOrder>.wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:9vw}
+#beforeOrder .display{margin:15px 0}
+#beforeOrder p:not(.eyebrow){line-height:1.7;color:#4c574f;max-width:48ch;margin:0 0 15px}
+#beforeOrder .under{display:inline-block;padding:6px 0;color:#174338;font-weight:600}
+.homeAnswers details{background:none;border:none;border-bottom:1px solid #cbc9bd;padding:0;margin:0;border-radius:0}
+.homeAnswers details:first-child{border-top:1px solid #cbc9bd}
+.homeAnswers summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px;font:400 clamp(18px,1.5vw,25px)/1.3 "Yeseva One",serif;padding:20px 0}
+.homeAnswers summary::-webkit-details-marker{display:none}
+.homeAnswers summary:after{content:'+';color:#876337;font:24px Rubik}
+.homeAnswers details[open] summary:after{content:'−'}
+.homeAnswers details a{margin-bottom:18px}
+.homeAnswers>a{margin-top:18px}
+@media(max-width:800px){#beforeOrder>.wrap{grid-template-columns:1fr;gap:26px}}
+.hero #mainTitle .regionLine{font-family:Rubik,sans-serif;line-height:1.4;margin-bottom:clamp(13px,1.38vw,26px)}
+
+/* gravis · typography */
+@font-face{font-family:"Yeseva One";font-style:normal;font-weight:400;font-display:swap;src:url("/gravis/media/yeseva-one-40.woff2") format("woff2")}
+@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url("/gravis/media/rubik-40.woff2") format("woff2")}
+:root{--heading:"Yeseva One",Georgia,serif;--copy:Rubik,Arial,sans-serif}
+html,body,button,input,textarea,select,option,.leaflet-container,.leaflet-popup-content{font-family:var(--copy)}
+body :is(h1,h2,h3,.display,.productTitle,.brand,#name,#modalTitle,.cards29 span,.related strong,.homeAnswers summary){font-family:var(--heading);font-weight:400;font-synthesis:none;overflow-wrap:anywhere;letter-spacing:-.012em}
+body :is(h1,h2,h3,.display,.productTitle){text-wrap:balance;line-height:1.2}
+.head .brand,.footergrid .brand,body .brand{font-style:normal;letter-spacing:-.035em;line-height:1.06}
+.hero #mainTitle{font-size:clamp(42px,6.1vw,118px);line-height:1.09;letter-spacing:-.018em;text-wrap:wrap}
+#mainTitle em{font-style:normal}
+.hero #mainTitle .regionLine,.choose h2 small{font-family:var(--copy);letter-spacing:normal}
+#liveQuote strong,.received strong,.grid36 dd,.grid36 a span,output,input[type=number]{font-family:var(--copy);font-variant-numeric:tabular-nums}
+.productTitle,.related strong,.cards29 span{line-height:1.3}
+@media(max-width:720px){
+.hero #mainTitle{font-size:clamp(32px,12.7vw,72px)}
+body .display{font-size:clamp(26px,7.8vw,40px)}
+#studio #name,#modalTitle{font-size:clamp(23px,6.8vw,32px);line-height:1.22}
+input:not([type=checkbox],[type=radio]),select,textarea{font-size:16px}
+}
+
+/* Keep touch controls and the selected category visible at phone widths. */
+@media(max-width:720px){
+ #catalog #types:not(.expanded){flex-wrap:wrap}
+ #catalog #types:not(.expanded) button:nth-child(n+3):not([aria-pressed=true]),
+ #catalog #types:not(.expanded):has(button:nth-child(n+3)[aria-pressed=true]) button:nth-child(2){display:none}
+ #catalog #types button,#moreTypes{min-height:44px;font-size:13px;padding:8px 11px}
+ #catalog #types button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ .browseLine:has(.expanded){flex-direction:column;align-items:stretch}
+ .browseLine #types.expanded{flex:auto}
+ #moreTypes[aria-expanded=true]{justify-content:center}
+ .product .kind{margin-top:auto;padding-top:6px;line-height:1.4}
+ .product .productTitle{min-height:0;line-height:1.3}
+ .product .dline{margin-top:0}
+ #studio .sectiontop .actions button{min-height:44px;min-width:44px;padding:7px;justify-content:center}
+ #studio .sectiontop{flex-wrap:wrap;row-gap:10px}
+ #studio .sectiontop .display{font-size:clamp(18px,5.1vw,28px)}
+ #studio .sectiontop .actions{gap:4px}
+ .heroactions>*{height:auto;min-height:47px;font-size:clamp(13px,3.35vw,15px);white-space:normal;line-height:1.28;padding:10px 6px}
+}
+@media(max-width:365px){
+ #studio .sectiontop .display{font-size:23px}
+ #studio .sectiontop .actions{width:100%;display:grid;grid-template-columns:1fr 1fr 1.4fr}
+ #studio .sectiontop .actions .less{display:inline}
+ #studio .sectiontop #export{font-size:13px;gap:4px}
+ #studio .sectiontop .actions button{font-size:12px;padding:5px 2px;gap:3px}
+ .heroactions{grid-template-columns:1fr}
+ .heroactions>*{font-size:14px}
+ .product .productTitle{font-size:15px}
+}
+
+#request{grid-template-columns:minmax(0,1fr)}
+#request :is(.orderTop>div,.townPicker,.pair>label,.agree span){min-width:0;overflow-wrap:anywhere}
+#contactError:not(:empty){display:block;font:400 14px/1.45 var(--copy);color:#902b20;margin-top:6px}
+#request input[aria-invalid=true]{border-color:#902b20;outline-color:#902b20}
+#modal:has(#request){overscroll-behavior:contain;scroll-padding-block:16px}
+#request :is(input,textarea,select){scroll-margin-block:12px}
+@media(max-width:520px){
+ #modal:has(#request),#modal:has(.received){padding:16px;width:95vw;max-width:95vw;max-height:92vh;max-height:92dvh}
+ #modal:has(#request)>.row button,#modal:has(.received)>.row button{min-width:44px;min-height:44px;flex-shrink:0}
+ #request .agree{font-size:14px;gap:10px}
+ #request .agree input{width:22px;height:22px}
+ #request .orderTop{padding:10px;gap:9px}
+ #request .orderTop img{width:clamp(50px,15vw,70px)}
+ #request input:not([type=checkbox],[hidden]),#request textarea,#request select{font-size:16px;min-height:44px}
+ #request .townLine{flex-wrap:wrap}
+ #request .townLine input{flex:1 1 190px}
+ #request .townLine button{flex:1 0 auto;justify-content:center}
+ #request .backup a{padding:12px 3px}
+ #request [type=submit]{min-height:48px;line-height:1.35;white-space:normal}
+}
+
+.head .brand,.footergrid .brand{padding:0;line-height:1;flex:none}.brand .wordmark{display:block;width:158px;height:auto;max-width:none}.head .brand .wordmark{width:clamp(120px,10.5vw,154px)}@media(max-width:720px){.head .brand .wordmark{width:110px}}@media(max-width:360px){.head .brand .wordmark{width:96px}}
+
+.privacy44{margin:18px 0;padding:0;border:0;border-top:1px solid currentColor;background:transparent;color:inherit;font:400 16px/1.5 var(--copy);text-align:left}
+.privacy44 summary{cursor:pointer;min-height:44px;padding:13px 0;font:500 16px/1.45 var(--copy);color:inherit}
+.privacy44 p{font:400 16px/1.55 var(--copy);max-width:74ch;margin:0 0 15px;color:inherit}
+.privacy44 a,.footergrid a[download]{text-decoration:underline;text-underline-offset:4px}
+.footergrid a[download]{margin-top:14px;font-size:16px;min-height:44px}
+#request .privacy44{margin:0;border:0}
+.received #copyReceipt{margin:5px 0;background:transparent;color:#20473e;text-decoration:underline}
+.received strong{user-select:all;-webkit-user-select:all}
+
+</style><title>Гранітні пам’ятники у Крижополі — виготовлення й монтаж | gravis</title><meta name="description" content="Майстерня gravis у Крижополі. Виберіть гранітний пам’ятник, створіть 3D-ескіз і погодьте його з родиною. Художнє оформлення, доставка й монтаж."><link rel="canonical" href="https://ministry-transformation.github.io/gravis/"><link rel="stylesheet" href="/gravis/guide.css?v=41"><meta property="og:title" content="Гранітні пам’ятники у Крижополі — виготовлення й монтаж | gravis"><meta property="og:description" content="Майстерня gravis у Крижополі. Виберіть гранітний пам’ятник, створіть 3D-ескіз і погодьте його з родиною. Художнє оформлення, доставка й монтаж."><meta property="og:url" content="https://ministry-transformation.github.io/gravis/"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="gravis"><meta property="og:image" content="https://ministry-transformation.github.io/gravis/media/gravis-kryzhopil.png"><meta property="og:image:alt" content="Гранітні пам’ятники у Крижополі — виготовлення й монтаж | gravis"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ministry-transformation.github.io/gravis/media/gravis-kryzhopil.png"><meta name="twitter:image:alt" content="Гранітні пам’ятники у Крижополі — виготовлення й монтаж | gravis"><link rel="preload" href="/gravis/media/yeseva-one-40.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/gravis/media/rubik-40.woff2" as="font" type="font/woff2" crossorigin></head>
+<body id="top">
+<header><div class="wrap head">
+<a href="#top" class="brand" aria-label="gravis — головна"><img class="wordmark" width="334" height="134" alt="gravis" src="/gravis/media/gravis-wordmark.svg"></a>
+<nav id="menu" aria-label="Головне меню"><a href="#catalog">Каталог</a><a href="#studio">3D-конфігуратор</a><a href="/gravis/works/">Наші роботи</a><a href="/gravis/workshop/">Майстерня</a><a href="/gravis/blog/">Блог</a><a href="#contacts">Контакти</a><a class="phoneMenu" href="/gravis/tsiny/">Ціни та комплектації</a><a class="phoneMenu" href="/gravis/dohliad/">Догляд</a><a class="phoneMenu" href="/gravis/blahoustrii/">Благоустрій</a><a class="phoneMenu" href="/gravis/vyizd/">Де працюємо</a><a class="phoneMenu" href="/gravis/montazh/">Монтаж і доставка</a><a class="phoneMenu" href="/gravis/oformlennia/">Художнє оформлення</a><a class="phoneMenu" href="/gravis/hranit/">Каталог граніту</a><a class="phoneMenu" href="#mounting">Підготовка до монтажу</a></nav>
+<a class="phone" href="#demo-review" data-demo-only><svg viewBox="0 0 24 24"><path d="M7.5 3H4Q2 3 3 8C5 15 10 20 17 21Q21 22 21 20V16L16 14l-2 2c-2-1-5-4-6-6l2-2Z"/></svg>067 918 68 14</a>
+<button id="consult">Консультація</button>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<section class="hero" aria-labelledby="mainTitle">
+<div class="wrap">
+<h1 id="mainTitle"><span class="regionLine"><svg viewBox="0 0 24 24"><path d="M19.5 10c0 5.3-7.5 12-7.5 12S4.5 15.3 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Крижопіль та околиці</span> Пам’ятники<br><em>з граніту</em></h1>
+<p class="sub">У майстерні gravis обробляємо камінь, готуємо 3D-ескіз, наносимо портрет і написи та встановлюємо пам’ятник.</p>
+<div class="heroactions"><a href="#catalog" class="cta">Переглянути каталог <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><button id="startQuiz"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Підібрати модель</button></div>
+</div>
+<picture class="heroArt"><source media="(max-width:720px)" srcset="media/gravis-pamiatnyk-z-hranitu-kryzhopil-540.webp 540w, media/gravis-pamiatnyk-z-hranitu-kryzhopil-800.webp 800w, media/gravis-pamiatnyk-z-hranitu-kryzhopil-1080.webp 1080w" sizes="100vw"><img fetchpriority="high" width="2001" height="786" src="media/gravis-pamiatnyk-z-hranitu-kryzhopil-1280.webp" sizes="100vw" srcset="media/gravis-pamiatnyk-z-hranitu-kryzhopil-1280.webp 1280w, media/gravis-pamiatnyk-z-hranitu-kryzhopil-2001.webp 2001w" alt="Візуалізація пам’ятника з чорного й червоного граніту з хрестом і вазою білих лілій"></picture>
+<a class="showPiece" href="#v1-G1-110-62-10-00132200000102" aria-label="Переглянути модель G1 у 3D"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg> Оглянути в 3D</a>
+</section>
+<nav class="craft" aria-label="Послуги майстерні"><div class="wrap">
+<a href="#granite"><svg viewBox="0 0 40 40"><path d="m3 13 16-8 18 7-16 9Zm0 0v5l18 8 16-9v-5M3 23l18 8 16-9M3 28l18 8 16-9M21 21v5M10 16l6-5 5 1 6-4"/></svg>Натуральний граніт</a>
+<a href="#studio"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg><span>Індивідуальний 3D-ескіз</span></a>
+<a href="#personal"><svg viewBox="0 0 40 40"><path d="M6 36 29 10M10 31C8 18 20 6 36 4l-3 10-7 4 5-1q-2 5-8 7l4-.2Q21 31 10 31Zm2-3 7-1m-4-3 2-8"/></svg>Художнє оформлення</a>
+<a href="#mounting"><svg viewBox="0 0 40 40"><path d="M3 9h21v19H12M3 28h2M24 15h7l6 8v5h-3M24 28h3m-17 0a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm24 0a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM3 14h10M1 19h8m19-3v6h8"/></svg>Доставка й монтаж</a>
+</div></nav>
+<section id="catalog" class="wrap" aria-label="Каталог 3D-моделей">
+<div class="catalogHead"><h2 class="display">Каталог пам’ятників</h2><div class="catalogTools"><label class="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><input id="findModel" type="search" aria-label="Пошук за назвою чи кодом" placeholder="Код, форма або колір"></label><button id="saved">Обрані</button><button id="compareCount">Порівняти · 0</button></div></div>
+<div id="compareBar" hidden><span></span><button id="cmpView">Порівняти</button><button id="cmpClear" aria-label="Очистити порівняння">×</button></div><div class="browseLine"><div id="types" role="group" aria-label="Тип пам’ятника"></div><button id="moreTypes" aria-expanded="false" aria-controls="types">Усі типи <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="catalogInfo"><span>Розмір стели в сантиметрах · висота × ширина × товщина</span><div><button id="resetSearch" hidden>Скинути фільтри</button><span id="found" role="status"></span></div></div>
+<div id="modelGrid"></div><p id="noModels" role="status"></p><button id="more" hidden>Показати ще</button>
+<div class="assistance"><div><h3>Вагаєтеся з вибором?</h3><p>Дайте відповідь на кілька запитань або обговоріть ескіз із майстром.</p></div><div><button id="catalogQuiz">Підібрати модель</button><button class="askMaster dark">Запитати майстра</button></div></div>
+</section>
+<section class="wrap" id="studio"><div class="sectiontop"><h2 class="display">3D-конфігуратор</h2><div class="actions"><button id="snapshot" title="Зберегти зображення" aria-label="Зберегти зображення"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span class="less">Фото</span></button><button id="export" title="Завантажити 3D-модель GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>GLB</button><button class="dark" id="share" aria-label="Поділитися"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 10.5 15 7M9 13.5l6 3.5"/></svg><span class="less">Поділитися</span></button></div></div>
+<button id="viewLand" hidden>Ділянка із заявки</button><div id="family" hidden></div><main><div class="studio"><div class="stage" id="stage">
+<div class="bar"><div class="views"><button data-angle="0">3D</button><button data-angle="1">Спереду</button><button data-angle="2">Збоку</button><button data-angle="4">Ззаду</button><button data-angle="3">Згори</button></div><button id="expand" title="На весь екран" aria-label="На весь екран"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button></div>
+<div class="scene"><canvas id="view" aria-label="3D-модель. Обертайте перетягуванням або клавішами зі стрілками." tabindex="0"></canvas></div>
+<div class="control"><button id="spin" aria-label="Автообертання"><svg viewBox="0 0 24 24"><path d="M19 11a7 7 0 1 0-3 7M19 6v6h-6"/></svg><span>Автообертання</span></button><button id="detailView" aria-pressed="false" title="Роздивитися різьблення зблизька">Стела зблизька</button><div class="zoom"><button id="minus" aria-label="Віддалити">−</button><span id="zoom">100%</span><button id="plus" aria-label="Наблизити">＋</button><button id="home" aria-label="Початковий ракурс" title="Початковий ракурс"><svg viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M4 10a8.3 8.3 0 1 1 1 7"/></svg></button></div></div></div>
+<p class="turnHelp">Перетягуйте, щоб обертати · Змінюйте масштаб кнопками − і +</p></div>
+<aside><div class="row"><div><div class="category" id="category"></div><h2 id="name"></h2></div><button class="bare" id="reset" title="Скинути параметри моделі">Скинути</button></div>
+<details class="otherModels"><summary>Змінити модель</summary><nav class="nav" id="nav" aria-label="Моделі цього типу"></nav><div class="row studioBack"><button id="toCatalog"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>До каталогу</button><button id="studioFav" aria-label="Зберегти модель"></button></div></details>
+<nav class="steps3" aria-label="Кроки налаштування"><button data-tab="0" aria-label="1. Камінь"><i>1</i>Камінь</button><button data-tab="1" aria-label="2. Розміри"><i>2</i>Розміри</button><button data-tab="2" aria-label="3. Комплектація"><i>3</i>Опції</button><button data-tab="4" id="editPortrait" aria-label="4. Портрет і написи"><i>4</i>Написи</button><button data-tab="3" aria-label="5. Підсумок"><i>5</i>Підсумок</button></nav>
+<div class="stepIntro" aria-live="polite"><div id="stepIndex"></div><h3 id="stepTitle" tabindex="-1"></h3></div>
+<button id="liveQuote" aria-label="Переглянути розрахунок"></button>
+<div id="panel"></div><div class="summary"><div id="recap"></div><div id="dims"></div>
+<details id="plot"><summary>Чи поміститься на ділянці?</summary><div class="pair"><label>Ширина, см<input id="plotW" type="number" min="1" max="2000" inputmode="numeric"></label><label>Довжина, см<input id="plotL" type="number" min="1" max="2000" inputmode="numeric"></label></div><p class="small" role="status" id="fit"></p></details>
+<label class="check" id="mountWrap"><input id="quickMount" type="checkbox">Потрібен монтаж і укладання плитки (Крижопільщина та околиці)</label>
+<button id="prepareLand">Підготовка до монтажу</button></div>
+<div class="walk"><button id="prevStep" aria-label="Попередній крок">←</button><button id="nextStep" class="dark"></button><button class="dark" id="details">Запросити розрахунок</button></div>
+<div class="keep"><p class="small" id="privateHint" hidden>Збережіть ескіз із фото в цьому браузері. Посилання, GLB, JSON та порівняння містять лише комплектацію.</p><div class="pair"><button id="saveVersion">Зберегти варіант</button><button id="versions">Мої варіанти</button></div><button id="proposal">PDF-пропозиція ↓</button><details><summary>Інші дії з ескізом</summary><button id="costGo"></button><button id="myArt">Мої персональні ескізи</button><button id="compareCurrent">Додати до порівняння</button><button id="shareFamily">Поділитися з родиною</button></details></div></aside></main>
+<p class="foot">На обкладинці та в каталозі показано візуалізації. Остаточні розміри, камінь і вартість погоджуємо з вами перед виготовленням.</p>
+</section>
+<section id="granite" class="wrap"><div class="eyebrow">Матеріали</div><h2 class="display">Граніт і габро</h2><p>Збільште текстуру та приміряйте колір до стели, тумби чи облицювання. Зразки ілюструють відтінок. Фактичний малюнок плити, родовище й наявність уточніть у майстра.</p><div id="stoneGrid"></div><div class="links29 stoneNav31"><a href="/gravis/hranit/">Каталог граніту</a><a href="/gravis/hranit/#compare">Порівняти камінь</a></div></section>
+<section id="works"><div class="wrap">
+<div class="sectiontop"><div><p class="eyebrow">З майстерні gravis</p><h2 class="display">Наші роботи</h2></div><a href="#demo-review" data-demo-only target="_blank" rel="noopener" class="under">Instagram</a></div>
+<p class="small">Відкрийте фото, щоб роздивитися деталі та знайти відповідний 3D-ескіз.</p><div class="portfolio" id="real"></div><a class="cta" id="moreWorks" href="/gravis/works/">Усі роботи майстерні →</a>
+</div></section>
+<section id="about" class="wrap">
+<div><p class="eyebrow">Про студію</p><h2 class="display">Від каменю<br>до встановлення</h2><p>У майстерні gravis у Крижополі ми виготовляємо пам’ятники з граніту й бетону. Працюємо на Крижопільщині та в околицях. Зазвичай виїжджаємо в межах 20 км, далі — за домовленістю.</p><button class="askMaster dark">Обговорити замовлення</button><p><a class="under" href="/gravis/workshop/">Як працює майстерня →</a></p></div>
+<div class="steps">
+<article><h3>Підбір каменю</h3><p>Обговорюємо розміри ділянки й бюджет. Допомагаємо вибрати колір і фактуру граніту та погоджуємо форму пам’ятника.</p></article>
+<article><h3>Підготовка каменю</h3><p>Ріжемо камінь за погодженими розмірами, надаємо деталям форму, шліфуємо й поліруємо поверхні.</p></article>
+<article><h3>Художнє оформлення</h3><p>Разом із родиною погоджуємо портрет, шрифт, дати, епітафію та орнаменти. Переносимо затверджений ескіз на камінь.</p></article>
+<article><h3>Доставка й установлення</h3><p>Узгоджуємо виїзд, установлюємо пам’ятник і облаштовуємо ділянку. За бажанням додаємо квітник, лавку, столик або огорожу.</p><a class="under" href="#mounting">Підготувати дані ділянки</a></article>
+</div></section>
+<section id="beforeOrder" aria-labelledby="beforeHeading"><div class="wrap">
+<div><p class="eyebrow">Перед замовленням</p><h2 class="display" id="beforeHeading">Що важливо<br>узгодити разом</h2>
+<p>Можна почати з розмови. Назвіть населений пункт і розкажіть, який пам’ятник ви уявляєте. Точні розміри можна уточнити пізніше.</p>
+<a class="under" href="/gravis/workshop/#order">Усі етапи замовлення →</a></div>
+<div class="homeAnswers">
+<details><summary>Як родині перевірити ескіз?</summary><p>Збережіть зображення ескізу та надішліть його близьким. Звірте імена, дати й текст епітафії. Зателефонуйте майстру, щоб обговорити замовлення.</p><a class="under" href="#personal">Додати фото й написи →</a></details>
+<details><summary>Як дізнатися повну вартість?</summary><p>Суми в каталозі поки демонстраційні. Попросіть майстра окремо порахувати камінь, оформлення, додаткові деталі, доставку та встановлення. Якщо на ділянці є старий пам’ятник, уточніть вартість демонтажу.</p><a class="under" href="#consult-8">Запитати про кошторис →</a></details>
+<details><summary>Які гарантії на виріб і монтаж?</summary><p>Умови та строки для каменю, художнього оформлення й монтажу уточніть із майстром до початку робіт. Попросіть зафіксувати їх письмово разом із датою початку гарантії.</p><a class="under" href="/gravis/workshop/#guarantee">Гарантії та догляд →</a></details>
+<details><summary>Чи виїжджаєте в наше село?</summary><p>Працюємо на Крижопільщині та в околицях. 20 км від Крижополя — орієнтир. Навіть якщо село далі, вкажіть його в заявці, щоб уточнити можливість виїзду.</p><a class="under" href="#mounting">Вказати місце встановлення →</a></details>
+<a class="under" href="/gravis/workshop/#faq">Усі запитання та відповіді →</a></div>
+</div></section>
+<section class="wrap reading29"><h2>Гранітні пам’ятники на Крижопільщині</h2><p>Для одного портрета розгляньте класичну або фігурну стелу. Для двох порівняйте подвійні моделі та родинні комплекси. У майстерні в Крижополі можна обговорити вибір каменю, художнє оформлення та встановлення в навколишніх селах.</p><div class="links29"><a href="/gravis/dohliad/">Догляд за пам’ятниками</a><a href="/gravis/blahoustrii/">Благоустрій могил</a><a href="/gravis/vyizd/">Географія виїздів</a><a href="/gravis/oformlennia/">Художнє оформлення</a><a href="/gravis/hranit/">Каталог граніту</a><a href="/gravis/tsiny/">Ціни та комплектації</a><a href="/gravis/tsiny/#calculator">Калькулятор вартості</a><a href="/gravis/montazh/">Доставка й монтаж</a><a href="/gravis/viiskovi-pamiatnyky/">Військові пам’ятники на замовлення</a><a href="/gravis/memorialni-kompleksy/">Меморіальні комплекси</a><a href="/gravis/viiskove-oformlennia/">Портрет і символіка</a><a href="/gravis/catalog/odynarni/">Одинарні пам’ятники</a><a href="/gravis/catalog/klasychni/">Класичні пам’ятники</a><a href="/gravis/catalog/fihurni/">Фігурні пам’ятники</a><a href="/gravis/catalog/kombinovani/">Комбіновані пам’ятники</a><a href="/gravis/catalog/podviini/">Подвійні пам’ятники</a><a href="/gravis/catalog/rodynni/">Родинні меморіальні комплекси</a><a href="/gravis/catalog/z-khrestom/">Пам’ятники з хрестом</a><a href="/gravis/catalog/dytiachi/">Дитячі пам’ятники</a><a href="/gravis/catalog/dlia-molodi/">Пам’ятники для молоді</a><a href="/gravis/catalog/viiskovi/">Військові пам’ятники</a><a href="/gravis/catalog/z-kolonamy/">Пам’ятники з колонами</a><a href="/gravis/blog/yak-vybraty-pamiatnyk/">Як вибрати пам’ятник у Крижополі</a></div></section><footer id="contacts"><div class="wrap"><div class="footergrid">
+<div><a class="brand" href="#top"><img class="wordmark" width="334" height="134" alt="gravis" src="/gravis/media/gravis-wordmark-light.svg"></a><p>Крижопіль, Вінницька область<br>Працюємо на Крижопільщині та в околицях.</p></div>
+<div><div class="caption">Телефони майстерні</div><a href="#demo-review" data-demo-only>+38 067 918 68 14</a><a href="#demo-review" data-demo-only>+38 063 649 17 14</a><a href="#demo-review" data-demo-only download="gravis.vcf">Зберегти контакт</a></div>
+<div><div class="caption">Родині</div><a href="/gravis/catalog/">Каталог моделей</a><a href="/gravis/hranit/">Каталог граніту</a><a href="/gravis/oformlennia/">Художнє оформлення</a><a href="/gravis/tsiny/">Ціни та комплектації</a><a href="/gravis/dohliad/">Догляд за пам’ятниками</a><a href="/gravis/blahoustrii/">Благоустрій могил</a><a href="/gravis/vyizd/">Крижопіль і околиці</a><a href="/gravis/montazh/">Монтаж і доставка</a><a href="/gravis/blog/">Блог майстерні</a><a href="/gravis/workshop/#order">Як замовити</a><a href="/gravis/workshop/#guarantee">Гарантії та догляд</a><a href="/gravis/workshop/#faq">Часті запитання</a><a href="#demo-review" data-demo-only target="_blank" rel="noopener">@gravis.20</a></div>
+</div><details class="privacy44"><summary>Де зберігаються ескізи?</summary><p>Збережені на пристрої ескізи доступні в цьому профілі браузера. Очищення даних сайту видалить їх. Зберігайте важливі зображення окремо. Посилання на комплектацію не містить портретів і написів.</p></details><div class="bottom"><span>© gravis</span><a href="#top">Нагору ↑</a></div></div></footer>
+<nav id="phoneDock" aria-label="Швидкі дії" hidden>
+<a href="#catalog"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Каталог</a>
+<button id="quickQuiz"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Підбір</button>
+<a href="#studio"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg>3D-ескіз</a>
+<button class="askMaster"><svg viewBox="0 0 24 24"><path d="M7.5 3H4Q2 3 3 8C5 15 10 20 17 21Q21 22 21 20V16L16 14l-2 2c-2-1-5-4-6-6l2-2Z"/></svg>Зв’язок</button></nav>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button class="bare" aria-label="Закрити" onclick="this.closest('dialog').close()">✕</button></div><div id="info"></div></dialog><div id="toast" role="status"></div>
+<script defer src="/gravis/viewer.js?v=45"></script><!--OFFLINE--><aside style="position:fixed;left:8px;bottom:6px;z-index:9999;font:11px/1.3 system-ui;background:#173c34;color:white;padding:5px 9px;border-radius:12px;pointer-events:none">Демо · для погодження</aside></body></html>
