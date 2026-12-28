@@ -33,7 +33,6 @@ function media(n){
 }
 function update(write=true){
  mark('[data-size]','size',size);mark('[data-kit]','kit',kit)
- all('[data-sum]').forEach((e,i)=>e.textContent=m.options[i].variants[size].total.toLocaleString('uk-UA')+' грн')
  let v=selected()
  $('areaSize').textContent=v.plot;$('totalSize').textContent=v.height
  $('create').href='/gravis/#'+v.code
@@ -69,3 +68,4 @@ if(/^[123]$/.test(q.get('size')))size=+q.get('size')-1
 if(/^[123]$/.test(q.get('kit')))kit=+q.get('kit')-1
 update(false)
 })()
+
