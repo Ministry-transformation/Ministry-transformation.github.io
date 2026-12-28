@@ -104,3 +104,8 @@ body:has(#workView[open]){overflow:hidden}
  .intro h1{font-size:clamp(32px,9vw,46px);line-height:1.14}
  .selectors{padding-top:16px;gap:14px}
 }
+.workGrid article[hidden],.second label[hidden]{display:none!important}
+.tile .workKind{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:20px;background:#fffdf6f5;color:#193e35;font:600 13px/1.35 Rubik,sans-serif}
+.tile.design .workKind{background:#193e35;color:white}
+.tile.design img{object-fit:contain;background:#e6e5df}
+.tile.design{background:#e6e5df}

@@ -24,6 +24,7 @@ function url(r){
 }
 function filter(write=true){
  const tag=$('feature').value,exact=$('exact').checked
+ $('exact').closest('label').hidden=type===3||type===4
  items=rows.filter(r=>(!type||r.type===type)&&(!tag||r.tags.includes(tag))&&(!exact||r.exact))
  cards.forEach((card,i)=>{card.hidden=!items.includes(rows[i]);card.querySelector('.openWork').href=url(rows[i])})
  types.forEach((b,i)=>b.setAttribute('aria-pressed',type===i))
@@ -32,7 +33,7 @@ function filter(write=true){
  $('clearAll').hidden=!type&&!tag&&!exact
  if(write)history.replaceState(null,'',url())
 }
-types.forEach((b,i)=>b.onclick=()=>{type=i;filter()})
+types.forEach((b,i)=>b.onclick=()=>{type=i;$('exact').checked=false;$('feature').value='';filter()})
 if(!single)$('exact').onchange=$('feature').onchange=()=>filter()
 function reset(write=true){type=0;$('feature').value='';$('exact').checked=false;filter(write)}
 if(!single)$('clearAll').onclick=()=>reset()
@@ -53,7 +54,7 @@ async function mode(live){
  $('feedback').textContent='Завантажуємо 3D…'
  try{
   if(!loader)loader=new Promise((ok,fail)=>{
-   const s=document.createElement('script');s.src='/gravis/detail-viewer.js?v=29';s.onload=ok;s.onerror=fail;document.head.append(s)
+   const s=document.createElement('script');s.src='/gravis/detail-viewer.js?v=45';s.onload=ok;s.onerror=fail;document.head.append(s)
   })
   await loader
   if(v!==version||!dialog.open)return
@@ -65,20 +66,22 @@ async function mode(live){
 function display(i){
  index=(i+items.length)%items.length
  const r=items[index]
+ $('photoMode').textContent=r.design?'Ескіз':'Фото'
+ $('bigPhoto').setAttribute('aria-label',r.design?'Збільшити ескіз':'Збільшити фото')
  mode(false)
  $('place').textContent=(index+1)+' / '+items.length
  $('backImage').disabled=$('nextImage').disabled=items.length===1
  $('shot').fetchPriority='high';$('shot').sizes='(max-width:580px) 94vw, 65vw'
- $('shot').srcset=r.photo.small!==r.photo.src?'/gravis/'+r.photo.small+' 450w, /gravis/'+r.photo.src+' '+r.photo.w+'w':''
+ $('shot').srcset=r.photo.small!==r.photo.src?'/gravis/'+r.photo.small+' '+(r.design?360:450)+'w, /gravis/'+r.photo.src+' '+r.photo.w+'w':''
  $('shot').src='/gravis/'+r.photo.src;$('shot').alt=r.name+'. '+r.sub
  $('workType').textContent=names[r.type]
  $('workTitle').textContent=r.name
  $('description').textContent=r.body
  $('tags').replaceChildren(...r.tags.map(t=>{const el=document.createElement('span');el.textContent=t;return el}))
  $('modelMode').parentElement.hidden=!r.id
- $('match').textContent=r.id?(r.exact?'Ескіз за фото':'Схожа модель')+' · '+r.id:'Портрет і написи'
- $('relation').textContent=!r.id?'Додайте фото й виберіть шрифт.':r.exact?'Ескіз відтворює форму роботи. Розміри й оздоблення можна змінити.':'Для прикладу підібрали близьку форму. Матеріал і деталі можуть відрізнятися.'
- $('openModel').href=r.id?'/gravis/model/'+r.slug:'/gravis/#personal'
+ $('match').textContent=r.design?'Проєкт · '+r.id:r.id?(r.exact?'Ескіз за фото':'Схожа модель')+' · '+r.id:'Портрет і написи'
+ $('relation').textContent=r.design?'Це візуалізація майбутнього пам’ятника.':!r.id?'Додайте фото й виберіть шрифт.':r.exact?'Ескіз відтворює форму роботи. Розміри й оздоблення можна змінити.':'Для прикладу підібрали близьку форму. Матеріал і деталі можуть відрізнятися.'
+ $('openModel').href=r.id?'/gravis/model/'+r.slug+'/':'/gravis/#personal'
  $('openModel').textContent=r.id?'Перейти до моделі '+r.id+' →':'Відкрити редактор →'
  $('post').hidden=!r.post
  if(r.post)$('post').href='https://www.instagram.com/p/'+r.post+'/'
