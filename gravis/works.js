@@ -54,7 +54,7 @@ async function mode(live){
  $('feedback').textContent='Завантажуємо 3D…'
  try{
   if(!loader)loader=new Promise((ok,fail)=>{
-   const s=document.createElement('script');s.src='/gravis/detail-viewer.js?v=45';s.onload=ok;s.onerror=fail;document.head.append(s)
+   const s=document.createElement('script');s.src='/gravis/detail-viewer.js?v=46';s.onload=ok;s.onerror=fail;document.head.append(s)
   })
   await loader
   if(v!==version||!dialog.open)return

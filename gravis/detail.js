@@ -23,7 +23,7 @@ function media(n){
  $('guide').textContent='Завантажуємо 3D-модель…'
  if(!loading)loading=new Promise((resolve,reject)=>{
   const script=document.createElement('script')
-  script.onload=resolve;script.onerror=reject;script.src='/gravis/detail-viewer.js?v=45';document.head.append(script)
+  script.onload=resolve;script.onerror=reject;script.src='/gravis/detail-viewer.js?v=46';document.head.append(script)
  })
  loading.then(()=>{
   if(mode!==-1)return
